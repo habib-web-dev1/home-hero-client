@@ -172,7 +172,7 @@ npm run build
 
 ## 📄 License
 
-This project is for portfolio and demonstration purposes.
+This project is for portfolio, resume and demonstration purposes.
 
 ---
 
