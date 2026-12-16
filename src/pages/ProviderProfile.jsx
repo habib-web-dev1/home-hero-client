@@ -35,13 +35,13 @@ function Team({ teamId }) {
   const available = !isPlaceholderData && !isError && data?.slots.includes(time);
   const filters = new URLSearchParams(state?.filters);
   filters.delete("demoReviews");
-  const back = state?.catalog?.startsWith("/services") ? state.catalog : "/providers?" + filters;
+  const back = state?.home ? "/#top-providers" : state?.catalog?.startsWith("/services") ? state.catalog : "/providers?" + filters;
   function changeDay(next) {
     if (next && next >= dhakaDay()) { setDay(next); setTime(""); }
   }
   return <main className="market">
     <div className="hh-wrap py-9">
-      <Link className="team-link mb-6" to={back}><FiArrowLeft /> Back to {back.startsWith("/providers") ? "providers" : "services"}</Link>
+      <Link className="team-link mb-6" to={back}><FiArrowLeft /> Back to {state?.home ? "home" : back.startsWith("/providers") ? "providers" : "services"}</Link>
       {!data ? isError ? <div role="alert">{error.message} · <button className="db-link" onClick={() => refetch()}>Retry</button></div> :
         <p role="status">Loading provider…</p> : <>
         {demo && <ReviewMode />}

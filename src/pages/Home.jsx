@@ -1,3 +1,4 @@
+import TopProviders from "../components/TopProviders";
 import ReviewMode from "../components/ReviewMode";
 import { serviceFeedback } from "../demoReviews";
 import LocationPicker from "../components/LocationPicker";
@@ -63,6 +64,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <TopProviders />
 
       <section className="hh-wrap market-section">
         <div className="market-title">

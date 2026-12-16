@@ -1,10 +1,9 @@
 import ReviewMode from "../components/ReviewMode";
 import { teamFeedback } from "../demoReviews";
-import { useQuery } from "@tanstack/react-query";
+import { useProviders } from "../useProviders";
 import { Link, useSearchParams } from "react-router";
 import { FiArrowUpRight, FiClock, FiMapPin, FiSearch, FiStar } from "react-icons/fi";
 import LocationPicker from "../components/LocationPicker";
-import { API_BASE_URL } from "../config/api";
 import { dhakaDay } from "../locations";
 
 const times = ["09:00", "11:00", "13:00", "15:00", "17:00"];
@@ -20,15 +19,7 @@ export default function Providers() {
   const availability = get("availability");
   const today = dhakaDay();
   const day = /^\d{4}-\d{2}-\d{2}$/.test(get("day")) && get("day") >= today ? get("day") : today;
-  const { data, isError, refetch, isPending, isPlaceholderData } = useQuery({
-    queryKey: ["providers", day],
-    queryFn: async ({ signal }) => {
-      const response = await fetch(API_BASE_URL + "/providers?day=" + day, { signal });
-      if (!response.ok) throw new Error("Directory unavailable");
-      return (await response.json()).providers;
-    },
-    placeholderData: previous => previous, retry: 1, refetchInterval: 30000,
-  });
+  const { data, isError, refetch, isPending, isPlaceholderData } = useProviders(day);
   function update(key, value) {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
