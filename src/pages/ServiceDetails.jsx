@@ -1,3 +1,4 @@
+import TeamPortrait from "../components/TeamPortrait";
 import ReviewMode from "../components/ReviewMode";
 import { serviceFeedback } from "../demoReviews";
 import { useContext, useState } from "react";
@@ -41,7 +42,8 @@ export default function ServiceDetails() {
           </article>
           <aside className="market-book">
             {team && <Link className="team-link mb-4" to={"/providers/" + team} state={{ catalog: location.state?.catalog }}>
-              {provider.name} &middot; View profile &rarr;</Link>}
+              <TeamPortrait teamId={team} name={provider.name} eager />
+              <span><strong className="block">{provider.name}</strong>View profile &rarr;</span></Link>}
             <p>{example ? "Example price" : "Service price"}</p>
             <h2 className="mt-1 mb-5">{priceOf(service)}</h2>
             {service.unit && <p className="mb-4">{service.unit}</p>}

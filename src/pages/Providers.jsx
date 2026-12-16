@@ -1,3 +1,4 @@
+import TeamPortrait from "../components/TeamPortrait";
 import ReviewMode from "../components/ReviewMode";
 import { teamFeedback } from "../demoReviews";
 import { useProviders } from "../useProviders";
@@ -45,7 +46,7 @@ export default function Providers() {
   return <div className="market">
     <div className="hh-wrap py-10">
       <h1>Find a provider</h1>
-      <p className="mt-3">Explore local teams and check their open times before booking.</p>
+      <p className="mt-3">Explore local teams and check their open times before booking. Portraits are AI-generated.</p>
       {teams.some(team => team.demo) && <ReviewMode />}
       <section className="directory-filters db-panel mt-7" aria-label="Provider filters">
         <label className="directory-search">Search
@@ -105,7 +106,7 @@ export default function Providers() {
             return <Link key={team.teamId} className="directory-card db-panel" to={"/providers/" + team.teamId}
               state={{ day, time, serviceId: first?._id, filters: "?" + params }}>
               <div className="flex items-center gap-3">
-                <div className="team-initials" aria-hidden="true">{team.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("")}</div>
+                <TeamPortrait teamId={team.teamId} name={team.name} />
                 <div><h3>{team.name}</h3><p className="flex items-center gap-1 text-sm"><FiMapPin />{place}</p></div>
               </div>
               <div className="flex items-center gap-2 text-sm">

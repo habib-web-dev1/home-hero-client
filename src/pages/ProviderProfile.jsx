@@ -1,3 +1,4 @@
+import TeamPortrait from "../components/TeamPortrait";
 import ReviewMode from "../components/ReviewMode";
 import { teamFeedback } from "../demoReviews";
 import { useState } from "react";
@@ -46,7 +47,7 @@ function Team({ teamId }) {
         <p role="status">Loading provider…</p> : <>
         {demo && <ReviewMode />}
         <header className="team-hero">
-          <div className="team-initials" aria-hidden="true">{data.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</div>
+          <TeamPortrait teamId={data.teamId} name={data.name} eager />
           <div>
             <p className="text-sm font-semibold inline-flex items-center gap-2"><FiMapPin />{[data.area, data.city].filter(Boolean).join(", ")}</p>
             <h1 className="my-2">{data.name}</h1>

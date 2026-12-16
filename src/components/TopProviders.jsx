@@ -1,3 +1,4 @@
+import TeamPortrait from "./TeamPortrait";
 import { useState } from "react";
 import { Link } from "react-router";
 import { FiArrowRight, FiArrowUpRight, FiClock, FiMapPin, FiStar } from "react-icons/fi";
@@ -6,16 +7,11 @@ import { dhakaDay } from "../locations";
 import { useProviders } from "../useProviders";
 
 function ProviderCard({ team, day, checking }) {
-  const [failed, setFailed] = useState(false);
   const areas = [...new Set(team.listings.map(item => item.serviceArea?.split(", ").slice(0, 2).join(", ")).filter(Boolean))];
   const location = areas.join(" · ") || [team.area, team.city].filter(Boolean).join(", ");
   const categories = [...new Set(team.listings.map(item => item.category))];
   return <Link className="top-team" to={"/providers/" + team.teamId} state={{ day, home: true }}>
-    <div className="top-portrait">
-      {failed ? <span>{team.name[0]}</span> :
-        <img src={"/teams/" + team.teamId + ".webp"} width="112" height="112" alt=""
-          loading="lazy" onError={() => setFailed(true)} />}
-    </div>
+    <TeamPortrait teamId={team.teamId} name={team.name} />
     <h3>{team.name}</h3>
     <div className="flex flex-wrap justify-center items-center gap-2 text-sm">
       {team.demo && <span className="demo-badge">Demo</span>}

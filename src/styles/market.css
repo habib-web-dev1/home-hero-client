@@ -50,7 +50,7 @@
 .market details p { margin-top:12px; }
 @media (prefers-reduced-motion:no-preference) {
   .market-picture img,.market-categories span { transition:transform .25s; }
-  .market-card:hover img { transform:scale(1.04); }
+  .market-card:hover .market-picture img { transform:scale(1.04); }
   .market-categories a:hover span { transform:translateY(-4px); }
 }
 @media (min-width:640px) {
@@ -102,7 +102,6 @@
 .market-card .team-link { position:relative; z-index:2; align-self:flex-start; padding-block:6px; }
 .team-link:hover { text-decoration:underline; text-underline-offset:4px; }
 .team-hero { display:flex; flex-wrap:wrap; align-items:center; gap:24px; padding:clamp(20px,4vw,44px); border:1px solid var(--hh-line); border-radius:24px; background:linear-gradient(115deg,var(--hh-soft),var(--hh-paper)); }
-.team-initials { display:grid; place-items:center; width:86px; aspect-ratio:1; border-radius:28px; color:white; background:#047857; font-size:2rem; font-weight:800; }
 .team-service { display:grid; grid-template-columns:clamp(78px,14vw,148px) 1fr auto; align-items:center; gap:clamp(10px,2vw,22px); padding:15px 0; border-bottom:1px solid var(--hh-line); }
 .team-service .market-picture { border-radius:14px; }
 .team-service:hover h3 { color:var(--hh-accent); }
@@ -121,9 +120,6 @@
 .directory-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .directory-card { display:flex; flex-direction:column; gap:18px; min-width:0; }
 .directory-card:hover,.directory-card:focus-visible { border-color:var(--hh-accent); box-shadow:0 10px 30px #04785714; }
-.directory-card .team-initials { width:52px; flex-shrink:0; border-radius:16px; font-size:1.1rem; }
-.directory-card:nth-child(3n+2) .team-initials { background:#235896; }
-.directory-card:nth-child(3n) .team-initials { background:#6943a0; }
 .directory-card h3 { margin:0 0 4px; font-size:1.1rem; }
 .directory-tag { font-size:.8rem; font-weight:700; border-radius:20px; background:var(--hh-soft); color:var(--hh-accent); padding:5px 11px; }
 @media(max-width:1000px) {
@@ -145,8 +141,24 @@
 .top-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
 .top-team { display:flex; flex-direction:column; text-align:center; padding:24px 16px 18px; border:1px solid var(--hh-line); border-radius:22px; background:linear-gradient(var(--hh-soft) 76px,var(--hh-paper) 76px); }
 .top-team:hover,.top-team:focus-visible { border-color:var(--hh-accent); box-shadow:0 10px 24px #064e3b14; }
-.top-portrait { width:112px; height:112px; margin:0 auto 5px; border:5px solid var(--hh-paper); border-radius:50%; overflow:hidden; background:#047857; color:white; font-size:2rem; display:grid; place-items:center; }
-.top-portrait img { width:100%; height:100%; object-fit:cover; }
 .top-availability { display:flex; align-items:center; justify-content:center; gap:7px; background:var(--hh-soft); color:var(--hh-accent); padding:10px 4px; border-radius:12px; font-size:.83rem; font-weight:700; }
 @media(max-width:1050px) { .top-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:540px) { .top-grid { grid-template-columns:minmax(0,1fr); } }
+
+.team-portrait {
+  --size: 52px;
+  position:relative; display:inline-grid; place-items:center; flex:none;
+  width:var(--size); height:var(--size); border-radius:50%; background:#047857;
+  color:white; font-size:calc(var(--size) * .34); font-weight:800;
+}
+.team-portrait img { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.team-portrait small {
+  position:absolute; bottom:0; right:0; padding:2px 4px; border:1px solid var(--hh-paper);
+  border-radius:6px; background:#163731; color:#fff; font-size:10px; line-height:1; font-weight:700;
+}
+.top-team .team-portrait { --size:112px; margin:0 auto 5px; border:5px solid var(--hh-paper); }
+.team-hero .team-portrait { --size:104px; box-shadow:0 0 0 4px var(--hh-paper); }
+.market-card .team-portrait { --size:38px; }
+.market-card .team-portrait small { bottom:-2px; right:-2px; padding:1px 3px; font-size:9px; }
+.team-link:has(.team-portrait) { gap:10px; max-width:100%; }
+.team-link > svg { flex-shrink:0; }

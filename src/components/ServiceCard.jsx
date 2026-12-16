@@ -1,3 +1,4 @@
+import TeamPortrait from "./TeamPortrait";
 import { serviceFeedback } from "../demoReviews";
 import { Link, useLocation } from "react-router";
 import { FiArrowUpRight, FiMapPin, FiStar } from "react-icons/fi";
@@ -27,7 +28,8 @@ export default function ServiceCard({ service, viewMode }) {
         {!example && service.bookable === false && <p className="font-bold">Booking unavailable</p>}
         {service.unit && <p>{service.unit}</p>}
         {team ? <Link className="team-link" to={"/providers/" + team} state={{ catalog: location.pathname + location.search }}>
-          {provider.name} <FiArrowUpRight aria-hidden="true" /></Link> : provider?.name && <p>{provider.name}</p>}
+          <TeamPortrait teamId={team} name={provider.name} />
+          <span>{provider.name}</span> <FiArrowUpRight aria-hidden="true" /></Link> : provider?.name && <p>{provider.name}</p>}
         {areaOf(service) && <p className="inline-flex items-center gap-1"><FiMapPin /> {areaOf(service)}</p>}
         {demo && <blockquote className="demo-excerpt">
           <strong>Demo review</strong>
