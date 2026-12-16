@@ -19,6 +19,7 @@ const ServiceDetails = lazy(() => import("../pages/ServiceDetails"));
 const About = lazy(() => import("../pages/About"));
 const Contact = lazy(() => import("../pages/Contact"));
 const Blog = lazy(() => import("../pages/Blog"));
+const ProviderCalendar = lazy(() => import("../pages/ProviderCalendar"));
 const MyBookings = lazy(() => import("../pages/MyBookings"));
 const AddService = lazy(() => import("../pages/AddService"));
 const MyServices = lazy(() => import("../pages/MyServices"));
@@ -106,6 +107,10 @@ const router = createBrowserRouter([
         element: <MyBookings />,
       },
       // Provider Routes (Guarded)
+      {
+        path: "calendar",
+        element: <ProviderRoute><ProviderCalendar /></ProviderRoute>,
+      },
       {
         path: "requests",
         element: <ProviderRoute><MyBookings key="provider" provider /></ProviderRoute>,

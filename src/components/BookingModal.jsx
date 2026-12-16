@@ -59,7 +59,7 @@ export default function BookingModal({ service, booking, previous, onClose, sele
         await privateApi.post(endpoint, { ...visit, serviceId: id, ...(demoUser && { demoService: service }) });
       }
       client.invalidateQueries({ queryKey: ["bookings"] });
-      client.invalidateQueries({ queryKey: ["availability"] });
+      for (const key of ["availability", "providers", "provider"]) client.invalidateQueries({ queryKey: [key] });
       toast.success(booking ? "New date requested" : "Visit requested");
       onClose();
       if (!booking) navigate("/dashboard/my-bookings");

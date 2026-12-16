@@ -13,6 +13,7 @@ function Navigation({ close }) {
     ["profile", "Profile", FiUser],
   ];
   const tools = [
+    ["calendar", "Booking calendar", FiCalendar],
     ["requests", "Service requests", FiClipboard], ["my-services", "My services", FiTool],
     ["add-service", "Add service", FiPlusCircle],
   ];

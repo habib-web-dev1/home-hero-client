@@ -55,7 +55,7 @@ export default function MyBookings({ provider = false }) {
     try {
       await privateApi.patch(endpoint + "/" + item._id, { action, version: item.version ?? 0 });
       toast.success("Booking updated");
-      client.invalidateQueries({ queryKey: ["availability"] });
+      for (const key of ["availability", "providers", "provider"]) client.invalidateQueries({ queryKey: [key] });
     } catch (err) {
       toast.error(err.response?.data?.message || "Unable to update this visit.");
     } finally {

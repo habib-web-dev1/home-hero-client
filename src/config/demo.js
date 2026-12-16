@@ -1,4 +1,4 @@
-import { locationText } from "../locations";
+import { dhakaDay, locationText } from "../locations";
 import catalog from "../data/bangladesh.json";
 import { API_BASE_URL } from "./api";
 
@@ -46,7 +46,7 @@ export function startDemo(role) {
     }));
     const statuses = ["pending", "pending", "confirmed", "in-progress", "completed"];
     state.requests = state.listings.map((listing, i) => {
-      const date = new Date(Date.now() + [3, 5, -1, -2, -12][i] * 86400000);
+      const date = new Date(dhakaDay([3, 5, -1, -2, -12][i]));
       return makeVisit(listing, {
         userName: ["Mina", "Rafi", "Anika", "Tanvir", "Farah"][i],
         address: "House " + (12 + i) + " | " + listing.serviceArea,
@@ -96,6 +96,7 @@ function overview() {
 
 function read(path, params) {
   if (session.role === "provider") {
+    if (path === "/provider-calendar") return session.blocks || [];
     if (path === "/provider-profile") return session.settings || {
       teamId: team.id, bio: "", hours: Array(7).fill(["09:00", "18:00"]), version: 0,
       serviceAreas: [], suggestedAreas: [locationText(team.city, team.city, team.area)],
@@ -164,6 +165,13 @@ function updateListing(path, body, method) {
 
 function write(path, body, method) {
   if (session.role === "provider") {
+    if (path === "/provider-calendar") {
+      const { bookingDate, slots, holiday } = body;
+      const remaining = (session.blocks || []).filter(b => b.bookingDate !== bookingDate);
+      const block = { bookingDate, timeSlot: slots, holiday, revision: String(Date.now()) };
+      session.blocks = slots.length ? [...remaining, block] : remaining;
+      return slots.length ? block : { cleared: true };
+    }
     if (path === "/provider-profile") {
       const { photo, ...settings } = body;
       return session.settings = { ...settings, teamId: team.id, version: body.version + 1,
