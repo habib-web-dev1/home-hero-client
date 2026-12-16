@@ -1,3 +1,4 @@
+import { sampleFeedback } from "./demoReviews";
 import { locationText, taka } from "./locations";
 import bangladesh from "./data/bangladesh.json";
 import { FiDroplet, FiZap, FiTool, FiWind, FiTruck, FiSun, FiShield, FiHome, FiCamera, FiHeart, FiGrid, FiMonitor, FiShoppingBag } from "react-icons/fi";
@@ -17,7 +18,7 @@ const teams = new Map(bangladesh.providers.map(team => [team.id, team]));
 const samples = bangladesh.services.map(service => {
   const team = teams.get(service.providerId);
   return {
-    ...service, _id: service.id, example: true, bookable: false,
+    ...service, ...sampleFeedback(service.id), _id: service.id, example: true, bookable: false,
     serviceArea: locationText(team.city, team.city, team.area),
     provider: { id: team.id, name: team.name, location: team.city },
   };
@@ -49,6 +50,7 @@ export async function getCatalog(params, signal) {
     matches(item.category, category) && matches(item.serviceArea, location) &&
     (!minPrice || item.price >= Number(minPrice)) && (!maxPrice || item.price <= Number(maxPrice))
   );
+  if (sortBy === "averageRating") results.sort((a, b) => b.averageRating - a.averageRating);
   if (sortBy === "price") results.sort((a, b) => (a.price - b.price) * (sortOrder === "asc" ? 1 : -1));
   const start = (page - 1) * limit;
   return { data: results.slice(start, start + limit), pagination: { total: results.length, pages: Math.ceil(results.length / limit) } };

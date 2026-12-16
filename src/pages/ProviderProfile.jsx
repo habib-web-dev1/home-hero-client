@@ -1,3 +1,5 @@
+import ReviewMode from "../components/ReviewMode";
+import { previewTeam } from "../demoReviews";
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -14,11 +16,13 @@ export default function ProviderProfile() {
 }
 
 function Team({ teamId }) {
-  const { state } = useLocation();
+  const { state, search } = useLocation();
+  const demo = new URLSearchParams(search).get("demoReviews") === "1";
+  const suffix = demo ? "?demoReviews=1" : "";
   const [day, setDay] = useState(() => state?.day >= dhakaDay() ? state.day : dhakaDay());
   const [time, setTime] = useState(state?.time || "");
   const [choice, setChoice] = useState(state?.serviceId || "");
-  const { data, isError, error, refetch, isPlaceholderData } = useQuery({
+  const { data: live, isError, error, refetch, isPlaceholderData } = useQuery({
     queryKey: ["provider", teamId, day],
     queryFn: async ({ signal }) => {
       const response = await fetch(API_BASE_URL + "/providers/" + encodeURIComponent(teamId) + "?day=" + day, { signal });
@@ -27,9 +31,13 @@ function Team({ teamId }) {
     },
     placeholderData: previous => previous, refetchInterval: 30000, retry: 1,
   });
+  const data = demo && live ? previewTeam(live) : live;
   const selected = data?.listings.find(item => item._id === choice) || data?.listings[0];
   const available = !isPlaceholderData && !isError && data?.slots.includes(time);
-  const back = state?.catalog?.startsWith("/services") ? state.catalog : "/providers" + (state?.filters || "");
+  const filters = new URLSearchParams(state?.filters);
+  if (demo) filters.set("demoReviews", "1");
+  else filters.delete("demoReviews");
+  const back = state?.catalog?.startsWith("/services") ? state.catalog : "/providers?" + filters;
   function changeDay(next) {
     if (next && next >= dhakaDay()) { setDay(next); setTime(""); }
   }
@@ -38,6 +46,7 @@ function Team({ teamId }) {
       <Link className="team-link mb-6" to={back}><FiArrowLeft /> Back to {back.startsWith("/providers") ? "providers" : "services"}</Link>
       {!data ? isError ? <div role="alert">{error.message} · <button className="db-link" onClick={() => refetch()}>Retry</button></div> :
         <p role="status">Loading provider…</p> : <>
+        <ReviewMode />
         <header className="team-hero">
           <div className="team-initials" aria-hidden="true">{data.name.split(/\s+/).slice(0, 2).map(part => part[0]).join("")}</div>
           <div>
@@ -45,7 +54,7 @@ function Team({ teamId }) {
             <h1 className="my-2">{data.name}</h1>
             <div className="flex flex-wrap gap-4 text-sm font-bold">
               <a className="inline-flex items-center gap-1" href="#reviews"><FiStar fill={data.rating ? "#fbbf24" : "none"} />
-                {data.rating ? data.rating.toFixed(1) + " / 5 · " + data.reviews.length + (data.reviews.length === 1 ? " review" : " reviews") : "No reviews yet"}</a>
+                {demo && "Demo "}{data.rating ? data.rating.toFixed(1) + " / 5 · " + data.reviews.length + (data.reviews.length === 1 ? " review" : " reviews") : "No reviews yet"}</a>
               <span>{data.listings.length} {data.listings.length === 1 ? "service" : "services"}</span>
               <a href="#availability" className="hh-accent underline">Check availability</a>
             </div>
@@ -55,11 +64,11 @@ function Team({ teamId }) {
           <section className="min-w-0">
             <h2>Services</h2>
             {!selected && <p>No active listings.</p>}
-            {data.listings.map(item => <Link key={item._id} to={"/services/" + item._id}
-              state={{ catalog: "/providers/" + teamId }} className="team-service">
+            {data.listings.map(item => <Link key={item._id} to={"/services/" + item._id + suffix}
+              state={{ catalog: "/providers/" + teamId + suffix }} className="team-service">
               <ServiceImage service={item} />
               <div><small className="hh-accent font-bold">{item.category}</small>
-                <h3>{item.name}</h3><strong>{priceOf(item)}</strong> {item.unit && <small> · {item.unit}</small>}
+                <h3>{item.name}</h3>{item.sampleRating && <p className="text-sm">Demo score {item.sampleRating.toFixed(1)}/5</p>}<strong>{priceOf(item)}</strong> {item.unit && <small> · {item.unit}</small>}
               </div>
               <FiArrowUpRight />
             </Link>)}
@@ -88,16 +97,16 @@ function Team({ teamId }) {
                     <button className="visit-button" key={slot} aria-pressed={slot === time} onClick={() => setTime(slot)}>{slot}</button>)}</div>}
               </div>
               <p className="text-sm">Choose a time to carry it into your request. Availability is checked again before booking.</p>
-              <Link className="hh-primary" state={{ catalog: "/providers/" + teamId }}
-                to={"/services/" + selected._id + (available ? "?day=" + day + "&time=" + time : "")}>
+              <Link className="hh-primary" state={{ catalog: "/providers/" + teamId + suffix }}
+                to={"/services/" + selected._id + suffix + (available ? (demo ? "&" : "?") + "day=" + day + "&time=" + time : "")}>
                 {available ? "Continue at " + time : "View service"} · {priceOf(selected)}</Link>
             </> : <p>No visits available.</p>}
           </aside>
           <section id="reviews" className="db-panel">
-            <h2>Customer reviews</h2>
+            <h2>{demo ? "Demo reviews" : "Customer reviews"}</h2>
             {!data.reviews.length && <p className="mt-3">No reviews yet. Customers can review a service after a completed visit.</p>}
             {data.reviews.map((review, i) => <article key={i} className="mt-4 border-t border-current/15 pt-4">
-              <strong>{review.rating}/5 · {review.service}</strong>
+              <strong>{demo && "Demo "}{review.rating}/5 · {review.service}</strong>
               <p className="mt-2 whitespace-pre-wrap">{review.comment}</p>
             </article>)}
           </section>

@@ -1,3 +1,5 @@
+import ReviewMode from "../components/ReviewMode";
+import { sampleFeedback } from "../demoReviews";
 import { useContext, useState } from "react";
 import { Link, useLoaderData, useLocation } from "react-router";
 import { FiArrowLeft, FiCalendar, FiMapPin, FiStar } from "react-icons/fi";
@@ -13,9 +15,12 @@ export default function ServiceDetails() {
   const [open, setOpen] = useState(false);
   const { user, loading } = useContext(AuthContext);
   const location = useLocation();
-  const { name, category, description, provider, example, reviews = [] } = service;
+  const { name, category, description, provider, example, reviews: actual = [] } = service;
   const team = service.teamId || (example && provider?.id);
   const params = new URLSearchParams(location.search);
+  const sample = sampleFeedback(example ? service._id : service.sourceId);
+  const demo = example || (sample.reviewCount > 0 && params.get("demoReviews") === "1");
+  const reviews = demo ? sample.reviews : actual;
   const selectedDay = params.get("day");
   const selectedTime = params.get("time");
   const average = reviews.length ? reviews.reduce((sum, r) => sum + Number(r.rating), 0) / reviews.length : Number(service.averageRating || 0);
@@ -32,13 +37,13 @@ export default function ServiceDetails() {
             <div className="mt-7 flex flex-wrap items-center gap-5 text-sm font-semibold">
               <span className="hh-accent">{category}</span>
               {areaOf(service) && <span className="inline-flex items-center gap-1"><FiMapPin />{areaOf(service)}</span>}
-              {average > 0 && <span className="inline-flex items-center gap-1"><FiStar fill="#fbbf24" />{average.toFixed(1)} ({reviews.length || service.reviewCount || 0})</span>}
+              {average > 0 && <span className="inline-flex items-center gap-1"><FiStar fill="#fbbf24" />{demo && "Demo "}{average.toFixed(1)} ({reviews.length || service.reviewCount || 0})</span>}
             </div>
             <h1 className="my-5">{name}</h1>
             <p className="whitespace-pre-line">{description}</p>
           </article>
           <aside className="market-book">
-            {team && <Link className="team-link mb-4" to={"/providers/" + team} state={{ catalog: location.state?.catalog }}>
+            {team && <Link className="team-link mb-4" to={"/providers/" + team + (demo ? "?demoReviews=1" : "")} state={{ catalog: location.state?.catalog }}>
               {provider.name} &middot; View profile &rarr;</Link>}
             <p>{example ? "Example price" : "Service price"}</p>
             <h2 className="mt-1 mb-5">{priceOf(service)}</h2>
@@ -69,16 +74,17 @@ export default function ServiceDetails() {
             <PlanActions service={service} />
             <Link className="db-link mt-2" to="/planner/compare">Open comparison</Link>
           </aside>
-          {!example && <section>
-            <h2>Customer reviews</h2>
+          <section>
+            <h2>{demo ? "Demo reviews" : "Customer reviews"}</h2>
+            {example ? <p>These reviews are fictional examples.</p> : sample.reviewCount > 0 && <ReviewMode />}
             {!reviews.length && <p className="mt-4">No reviews yet.</p>}
             {reviews.slice().reverse().map((review, i) => (
               <div key={review._id || i} className="mt-5 border-t border-current/15 pt-5">
-                <strong>{review.reviewerName || "Customer"} · {review.rating}/5</strong>
+                <strong>{demo ? "Demo review" : review.reviewerName || "Customer"} · {review.rating}/5</strong>
                 <p className="mt-2">{review.comment}</p>
               </div>
             ))}
-          </section>}
+          </section>
         </div>
         {open && <BookingModal service={service} selectedDay={selectedDay} selectedTime={selectedTime} onClose={() => setOpen(false)} />}
       </div>

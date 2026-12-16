@@ -1,0 +1,642 @@
+{
+  "example-0": [
+    {
+      "rating": 5,
+      "comment": "The crew got the dust out of the sliding door tracks before we moved in."
+    },
+    {
+      "rating": 5,
+      "comment": "Even the tops of the kitchen cabinets were clean. We unpacked that evening."
+    }
+  ],
+  "example-1": [
+    {
+      "rating": 5,
+      "comment": "The tap finally stays dry overnight. Only the washer needed changing."
+    },
+    {
+      "rating": 4,
+      "comment": "No more dripping. I had to wait a little for the right washer."
+    }
+  ],
+  "example-2": [
+    {
+      "rating": 5,
+      "comment": "The fan runs quietly on every speed and the canopy sits flush."
+    },
+    {
+      "rating": 4,
+      "comment": "They balanced the blades nicely. A bit of plaster dust was left on the bed."
+    }
+  ],
+  "example-3": [
+    {
+      "rating": 5,
+      "comment": "Airflow in the bedroom improved straight away. They covered the bed before washing the unit."
+    },
+    {
+      "rating": 5,
+      "comment": "The drain tray was spotless and they showed me the cleaned filters."
+    }
+  ],
+  "example-4": [
+    {
+      "rating": 4,
+      "comment": "Nice even finish around the window frame. The second coat took longer than expected."
+    },
+    {
+      "rating": 5,
+      "comment": "They matched the old cream shade using a small sample from behind the door."
+    }
+  ],
+  "example-5": [
+    {
+      "rating": 4,
+      "comment": "Both shelves line up nicely. I would have liked a heads-up about the drilling noise."
+    },
+    {
+      "rating": 4,
+      "comment": "The brackets feel solid. We had to move one shelf slightly to clear a conduit."
+    }
+  ],
+  "example-6": [
+    {
+      "rating": 5,
+      "comment": "Our third-floor flat has no lift. The team got the sofa down without marking the stairwell."
+    },
+    {
+      "rating": 4,
+      "comment": "All the cartons arrived together. The pickup was half an hour late."
+    }
+  ],
+  "example-7": [
+    {
+      "rating": 5,
+      "comment": "The pots were spaced so I can finally open the balcony door fully."
+    },
+    {
+      "rating": 5,
+      "comment": "They left a simple watering schedule for the sunny side of our balcony."
+    }
+  ],
+  "example-8": [
+    {
+      "rating": 5,
+      "comment": "The sticky layer above the stove is gone. They kept the spice jars covered."
+    },
+    {
+      "rating": 4,
+      "comment": "Very good around the hob. One corner behind the cylinder needed a second pass."
+    }
+  ],
+  "example-9": [
+    {
+      "rating": 4,
+      "comment": "Water drains quickly again even with the tap fully open. The visit ran a little late."
+    },
+    {
+      "rating": 3,
+      "comment": "The blockage cleared, but I had to clean up under the sink afterwards."
+    }
+  ],
+  "example-10": [
+    {
+      "rating": 5,
+      "comment": "They centred the pendant over our dining table and adjusted the drop twice for us."
+    },
+    {
+      "rating": 4,
+      "comment": "The new fitting works well. We supplied a longer screw for the ceiling plate."
+    }
+  ],
+  "example-11": [
+    {
+      "rating": 5,
+      "comment": "They found an airflow problem and explained the readings before suggesting any repairs."
+    },
+    {
+      "rating": 4,
+      "comment": "Useful diagnosis. I would have liked the follow-up estimate sooner."
+    }
+  ],
+  "example-12": [
+    {
+      "rating": 4,
+      "comment": "The inside glass looks clear in direct sunlight. A couple of marks remained on the frame."
+    },
+    {
+      "rating": 5,
+      "comment": "They moved the curtains out of the way and put everything back neatly."
+    }
+  ],
+  "example-13": [
+    {
+      "rating": 5,
+      "comment": "They took out the drawers and cleaned the grooves where juice had spilled."
+    },
+    {
+      "rating": 5,
+      "comment": "No strong perfume left in the fridge. The door seals look much better too."
+    }
+  ],
+  "example-14": [
+    {
+      "rating": 4,
+      "comment": "The white buildup around the taps came off. A few older marks are still visible."
+    },
+    {
+      "rating": 4,
+      "comment": "Happy with the shower screen. They checked the finish before treating the fixtures."
+    }
+  ],
+  "example-15": [
+    {
+      "rating": 5,
+      "comment": "Our light sofa dried evenly and the tea ring on the arm is gone."
+    },
+    {
+      "rating": 5,
+      "comment": "They tested a hidden patch first. The fabric still feels soft."
+    }
+  ],
+  "example-16": [
+    {
+      "rating": 4,
+      "comment": "The new pan sits level and the flush works well. Fitting took most of the afternoon."
+    },
+    {
+      "rating": 4,
+      "comment": "No seepage around the base after a week. I bought the connector separately."
+    }
+  ],
+  "example-17": [
+    {
+      "rating": 5,
+      "comment": "They fitted the new head without scratching the chrome arm."
+    },
+    {
+      "rating": 4,
+      "comment": "The spray is even again. They arrived near the end of the time window."
+    }
+  ],
+  "example-18": [
+    {
+      "rating": 5,
+      "comment": "They checked the basin height with us before marking the wall."
+    },
+    {
+      "rating": 5,
+      "comment": "The waste trap fits inside our narrow vanity and there are no drips."
+    }
+  ],
+  "example-19": [
+    {
+      "rating": 4,
+      "comment": "The exposed joint has stayed dry since the repair. Parts were itemised separately."
+    },
+    {
+      "rating": 3,
+      "comment": "The leak stopped, though the replacement section looks a little untidy."
+    }
+  ],
+  "example-20": [
+    {
+      "rating": 5,
+      "comment": "All four switches sit straight and the plate no longer moves when pressed."
+    },
+    {
+      "rating": 5,
+      "comment": "They checked each switch with us and cleared away the broken plate."
+    }
+  ],
+  "example-21": [
+    {
+      "rating": 4,
+      "comment": "My charger fits snugly again. It took a second visit to get the matching colour."
+    },
+    {
+      "rating": 5,
+      "comment": "The faceplate sits flat even against our uneven kitchen tiles."
+    }
+  ],
+  "example-22": [
+    {
+      "rating": 5,
+      "comment": "The panel sits neatly in the false ceiling. No light leaks around the edges."
+    },
+    {
+      "rating": 4,
+      "comment": "Much better lighting over my desk. The appointment started a little late."
+    }
+  ],
+  "example-23": [
+    {
+      "rating": 5,
+      "comment": "The bathroom fan is quieter than I expected and the grille fits well."
+    },
+    {
+      "rating": 4,
+      "comment": "The old opening needed a small adjustment. They explained the extra work first."
+    }
+  ],
+  "example-24": [
+    {
+      "rating": 4,
+      "comment": "The indoor unit is level and cools the room evenly. Extra copper pipe added to the cost."
+    },
+    {
+      "rating": 5,
+      "comment": "They planned the outlet route so water no longer falls on the downstairs balcony."
+    }
+  ],
+  "example-25": [
+    {
+      "rating": 5,
+      "comment": "They recorded the pressure readings and explained why a refill was unnecessary."
+    },
+    {
+      "rating": 4,
+      "comment": "Clear explanation of the inspection. The written estimate came the next morning."
+    }
+  ],
+  "example-26": [
+    {
+      "rating": 5,
+      "comment": "No water on the bedroom wall after three nights of use."
+    },
+    {
+      "rating": 5,
+      "comment": "They tested the drain with water before closing the cover."
+    }
+  ],
+  "example-27": [
+    {
+      "rating": 4,
+      "comment": "They traced the issue to the handset. I appreciated the clear breakdown of options."
+    },
+    {
+      "rating": 4,
+      "comment": "The diagnosis was quick. We still needed to order a replacement remote."
+    }
+  ],
+  "example-28": [
+    {
+      "rating": 5,
+      "comment": "The musty smell is gone from the drum and the rubber seal looks clean."
+    },
+    {
+      "rating": 5,
+      "comment": "They showed us the lint caught around the gasket and ran a rinse afterwards."
+    }
+  ],
+  "example-29": [
+    {
+      "rating": 4,
+      "comment": "The food splashes on the ceiling came off nicely. The turntable needed another wipe."
+    },
+    {
+      "rating": 3,
+      "comment": "The interior was clean, but the visit had to be rescheduled twice."
+    }
+  ],
+  "example-30": [
+    {
+      "rating": 5,
+      "comment": "The metal filters are silver again. They protected the cooker below the hood."
+    },
+    {
+      "rating": 4,
+      "comment": "Good work on the fan cover. The heavier buildup took extra soaking time."
+    }
+  ],
+  "example-31": [
+    {
+      "rating": 5,
+      "comment": "They labelled the new cartridges with the service date and checked the joints."
+    },
+    {
+      "rating": 4,
+      "comment": "The filter housing is dry and secure. I had to source one cartridge myself."
+    }
+  ],
+  "example-32": [
+    {
+      "rating": 4,
+      "comment": "The hallway carpet looks brighter. It needed longer to dry than I expected."
+    },
+    {
+      "rating": 4,
+      "comment": "They lifted most of the muddy footprints. One older stain is still faintly visible."
+    }
+  ],
+  "example-33": [
+    {
+      "rating": 5,
+      "comment": "The team worked around the seams carefully and told us when to put the sheets back."
+    },
+    {
+      "rating": 5,
+      "comment": "They brought a compact machine that fit through our narrow bedroom doorway."
+    }
+  ],
+  "example-34": [
+    {
+      "rating": 4,
+      "comment": "The six chairs came out an even shade. Two seats needed an extra hour to dry."
+    },
+    {
+      "rating": 5,
+      "comment": "They cleaned around the piping without soaking the wooden frames."
+    }
+  ],
+  "example-35": [
+    {
+      "rating": 4,
+      "comment": "The tiles look much brighter near the entrance. A little slurry remained along the skirting."
+    },
+    {
+      "rating": 4,
+      "comment": "The machine removed the marks from furniture feet. Corners were finished by hand."
+    }
+  ],
+  "example-36": [
+    {
+      "rating": 5,
+      "comment": "The bed no longer creaks and all the slats are evenly spaced."
+    },
+    {
+      "rating": 4,
+      "comment": "They assembled it in a tight room. Sorting the hardware took a while."
+    }
+  ],
+  "example-37": [
+    {
+      "rating": 5,
+      "comment": "Both wardrobe doors close evenly and the drawers slide freely."
+    },
+    {
+      "rating": 4,
+      "comment": "Everything fits as planned. A missing hinge in our kit delayed the finish."
+    }
+  ],
+  "example-38": [
+    {
+      "rating": 4,
+      "comment": "The desk feels sturdy and the cable opening faces the right way. They were a bit late."
+    },
+    {
+      "rating": 4,
+      "comment": "The drawer runners work smoothly. I had to point out a loose foot before they left."
+    }
+  ],
+  "example-39": [
+    {
+      "rating": 5,
+      "comment": "My dining chair feels solid again. They told me how long to leave the joint clamped."
+    },
+    {
+      "rating": 5,
+      "comment": "They saved the original wood finish around the repaired joint."
+    }
+  ],
+  "example-40": [
+    {
+      "rating": 4,
+      "comment": "The latch catches smoothly now. The old screw holes are still visible."
+    },
+    {
+      "rating": 3,
+      "comment": "The handle works, but I had to ask for the strike plate to be aligned again."
+    }
+  ],
+  "example-41": [
+    {
+      "rating": 4,
+      "comment": "The rods are level across both windows. A little drill dust was left on the sill."
+    },
+    {
+      "rating": 5,
+      "comment": "They checked that the curtains cleared the AC before fixing the brackets."
+    }
+  ],
+  "example-42": [
+    {
+      "rating": 5,
+      "comment": "The screen is centred and the bracket still gives access to the ports."
+    },
+    {
+      "rating": 5,
+      "comment": "They checked the viewing height from our sofa before drilling."
+    }
+  ],
+  "example-43": [
+    {
+      "rating": 4,
+      "comment": "The cabinet doors no longer rub. One hinge needed a replacement from the market."
+    },
+    {
+      "rating": 4,
+      "comment": "The gap between the doors is even now. The visit started late."
+    }
+  ],
+  "example-44": [
+    {
+      "rating": 5,
+      "comment": "The colour looks just like the test patch and the edges are crisp."
+    },
+    {
+      "rating": 4,
+      "comment": "They protected the floor well. A small patch near the switch needed touching up."
+    }
+  ],
+  "example-45": [
+    {
+      "rating": 5,
+      "comment": "The grain shows through beautifully and the finish is even around the panels."
+    },
+    {
+      "rating": 4,
+      "comment": "Good finish on both sides. We needed to leave the door open longer than planned."
+    }
+  ],
+  "example-46": [
+    {
+      "rating": 4,
+      "comment": "The bars have an even coat, including the undersides. Rain delayed the final coat."
+    },
+    {
+      "rating": 5,
+      "comment": "They protected our plants and kept the paint off the balcony tiles."
+    }
+  ],
+  "example-47": [
+    {
+      "rating": 3,
+      "comment": "The hole is filled, but the patch is visible under the side light."
+    },
+    {
+      "rating": 4,
+      "comment": "They smoothed the damaged area well and explained when it could be painted."
+    }
+  ],
+  "example-48": [
+    {
+      "rating": 4,
+      "comment": "The driver found our lane easily. Loading took longer than the original estimate."
+    },
+    {
+      "rating": 5,
+      "comment": "The pickup bed was clean and the driver brought a cover for the rain."
+    }
+  ],
+  "example-49": [
+    {
+      "rating": 5,
+      "comment": "The cartons went straight to the right rooms thanks to the labels."
+    },
+    {
+      "rating": 5,
+      "comment": "Our labelled boxes reached the new flat without a dent. They checked each room before leaving."
+    }
+  ],
+  "example-50": [
+    {
+      "rating": 5,
+      "comment": "Plates were packed upright with padding and the boxes were easy to unpack."
+    },
+    {
+      "rating": 4,
+      "comment": "Everything survived the move. A couple of spice jars ended up in the wrong box."
+    }
+  ],
+  "example-51": [
+    {
+      "rating": 4,
+      "comment": "The wardrobe fits in the new room and both doors close well. Reassembly ran late."
+    },
+    {
+      "rating": 5,
+      "comment": "They padded the sides before sliding the wardrobe through a tight doorway."
+    }
+  ],
+  "example-52": [
+    {
+      "rating": 5,
+      "comment": "They chose pots with proper drainage and kept the roots intact."
+    },
+    {
+      "rating": 5,
+      "comment": "My money plant is back on its stand and there was no soil left on the floor."
+    }
+  ],
+  "example-53": [
+    {
+      "rating": 4,
+      "comment": "The beds are easy to reach from both sides. We needed another bag of soil."
+    },
+    {
+      "rating": 4,
+      "comment": "They left enough room around the roof drain. The setup took an extra morning."
+    }
+  ],
+  "example-54": [
+    {
+      "rating": 4,
+      "comment": "The grass is evenly cut. A few clippings remained near the gate."
+    },
+    {
+      "rating": 3,
+      "comment": "The lawn looks tidy, though the edges along the path needed another pass."
+    }
+  ],
+  "example-55": [
+    {
+      "rating": 5,
+      "comment": "The hedge is even and the flowering branches I asked them to keep are still there."
+    },
+    {
+      "rating": 4,
+      "comment": "They collected the cuttings neatly. The last shrub was trimmed a little shorter than requested."
+    }
+  ],
+  "example-56": [
+    {
+      "rating": 5,
+      "comment": "The fans are much quieter and they put the cables back in order."
+    },
+    {
+      "rating": 5,
+      "comment": "They showed me the dust buildup and checked the temperatures after cleaning."
+    }
+  ],
+  "example-57": [
+    {
+      "rating": 4,
+      "comment": "Every key works again. Matching the exact keyboard layout took a few days."
+    },
+    {
+      "rating": 4,
+      "comment": "They tested the backlight and shortcuts with me. Pickup was later than agreed."
+    }
+  ],
+  "example-58": [
+    {
+      "rating": 5,
+      "comment": "The signal now reaches the back bedroom after they moved the router."
+    },
+    {
+      "rating": 4,
+      "comment": "Both bands work well. I had to ask for help reconnecting the TV afterwards."
+    }
+  ],
+  "example-59": [
+    {
+      "rating": 4,
+      "comment": "I can print from my phone and laptop now. The driver install took a while."
+    },
+    {
+      "rating": 3,
+      "comment": "Printing works, but the scanner setup needed a follow-up call."
+    }
+  ],
+  "example-60": [
+    {
+      "rating": 5,
+      "comment": "The camera covers the entrance without pointing into the next flat."
+    },
+    {
+      "rating": 4,
+      "comment": "The picture is clear at night. A short stretch of cable is still visible."
+    }
+  ],
+  "example-61": [
+    {
+      "rating": 5,
+      "comment": "The chime reaches the upstairs room and the picture is clear on my phone."
+    },
+    {
+      "rating": 5,
+      "comment": "They adjusted the angle so the gate is visible and showed us the notification settings."
+    }
+  ],
+  "example-62": [
+    {
+      "rating": 4,
+      "comment": "The collars and cuffs came back crisp. I waited a little longer than expected at the counter."
+    },
+    {
+      "rating": 5,
+      "comment": "They followed my request for no crease down the sleeves."
+    }
+  ],
+  "example-63": [
+    {
+      "rating": 5,
+      "comment": "The clothes came back neatly folded and the dark cotton items kept their colour."
+    },
+    {
+      "rating": 4,
+      "comment": "Everything was accounted for. I would prefer a lighter fragrance next time."
+    }
+  ]
+}

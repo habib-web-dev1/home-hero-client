@@ -62,7 +62,7 @@ export default function AllServices() {
           <h1>{example ? "Bangladesh services" : "Find a service"}</h1>
           <Link to={switchSource()}>{example ? "Back to live services" : "Explore Bangladesh"}</Link>
         </div>
-        {example && <p className="mb-6">Sample catalog · BDT estimates from fictional provider profiles. {demoUser?.role === "user" ? "Practice bookings stay in this tab." : "Booking is disabled."}</p>}
+        {example && <p className="mb-6">Sample catalog · Fictional reviews and estimated BDT prices. {demoUser?.role === "user" ? "Practice bookings stay in this tab." : "Booking is disabled."}</p>}
         <div className="plan-links mb-5">
           <Link to="/planner/finder">Service finder</Link>
           <Link to="/planner/saved">Favorites ({plan.saved.length})</Link>
@@ -104,7 +104,7 @@ export default function AllServices() {
             <option value="latest">{example ? "Default order" : "Newest"}</option>
             <option value="price-low">Price: low to high</option>
             <option value="price-high">Price: high to low</option>
-            {!example && <option value="rating">Top rated</option>}
+            <option value="rating">{example ? "Top rated (demo)" : "Top rated"}</option>
             {!example && <option value="popular">Most reviewed</option>}
           </select>
           <button aria-label="Grid view" className="hh-icon" aria-pressed={!list} onClick={() => setList(false)}><FiGrid /></button>
