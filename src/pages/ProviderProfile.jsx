@@ -6,9 +6,7 @@ import { API_BASE_URL } from "../config/api";
 import { priceOf } from "../catalog";
 import ServiceImage from "../components/ServiceImage";
 
-function dhakaDay(offset = 0) {
-  return new Date(Date.now() + 21600000 + offset * 86400000).toISOString().slice(0, 10);
-}
+import { dhakaDay } from "../locations";
 
 export default function ProviderProfile() {
   const { teamId } = useParams();
@@ -17,9 +15,9 @@ export default function ProviderProfile() {
 
 function Team({ teamId }) {
   const { state } = useLocation();
-  const [day, setDay] = useState(dhakaDay);
-  const [time, setTime] = useState("");
-  const [choice, setChoice] = useState("");
+  const [day, setDay] = useState(() => state?.day >= dhakaDay() ? state.day : dhakaDay());
+  const [time, setTime] = useState(state?.time || "");
+  const [choice, setChoice] = useState(state?.serviceId || "");
   const { data, isError, error, refetch, isPlaceholderData } = useQuery({
     queryKey: ["provider", teamId, day],
     queryFn: async ({ signal }) => {
@@ -31,13 +29,13 @@ function Team({ teamId }) {
   });
   const selected = data?.listings.find(item => item._id === choice) || data?.listings[0];
   const available = !isPlaceholderData && !isError && data?.slots.includes(time);
-  const back = state?.catalog?.startsWith("/services") ? state.catalog : "/services";
+  const back = state?.catalog?.startsWith("/services") ? state.catalog : "/providers" + (state?.filters || "");
   function changeDay(next) {
     if (next && next >= dhakaDay()) { setDay(next); setTime(""); }
   }
   return <main className="market">
     <div className="hh-wrap py-9">
-      <Link className="team-link mb-6" to={back}><FiArrowLeft /> Back to services</Link>
+      <Link className="team-link mb-6" to={back}><FiArrowLeft /> Back to {back.startsWith("/providers") ? "providers" : "services"}</Link>
       {!data ? isError ? <div role="alert">{error.message} · <button className="db-link" onClick={() => refetch()}>Retry</button></div> :
         <p role="status">Loading provider…</p> : <>
         <header className="team-hero">

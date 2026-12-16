@@ -18,3 +18,7 @@ export function parseLocation(value = "") {
 }
 
 export const taka = value => "৳" + Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+
+export function dhakaDay(offset = 0) {
+  return new Date(Date.now() + 21600000 + offset * 86400000).toISOString().slice(0, 10);
+}

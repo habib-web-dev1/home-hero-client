@@ -7,7 +7,7 @@ import { AuthContext } from "../context/AuthContext";
 import Brand from "./Brand";
 
 const links = [
-  ["/", "Home"], ["/services", "Services"], ["/planner", "Planner"], ["/about", "About"],
+  ["/", "Home"], ["/services", "Services"], ["/providers", "Providers"], ["/planner", "Planner"], ["/about", "About"],
   ["/blog", "Blog"], ["/contact", "Contact"],
 ];
 
@@ -105,7 +105,7 @@ export default function Navbar() {
       <a className="hh-skip" href="#main">Skip to content</a>
       <div className="hh-wrap flex items-center justify-between gap-2">
         <Brand />
-        <nav aria-label="Main" className="hh-links hidden lg:flex">{navigation}</nav>
+        <nav aria-label="Main" className="hh-links hidden min-[1120px]:flex">{navigation}</nav>
         <div className="flex items-center gap-0.5 sm:gap-2">
           <ServiceSearch />
           <button className="hh-icon" onClick={switchTheme}
@@ -118,8 +118,8 @@ export default function Navbar() {
               <Link to="/register" className="hh-primary">Get started <FiArrowUpRight /></Link>
             </div>
           )}
-          {user && <Link className="hidden lg:block px-3" to="/dashboard">Dashboard</Link>}
-          <div className={user ? "relative" : "relative lg:hidden"} ref={menu}>
+          {user && <Link className="hidden min-[1120px]:block px-3" to="/dashboard">Dashboard</Link>}
+          <div className={user ? "relative" : "relative min-[1120px]:hidden"} ref={menu}>
             <button ref={toggle} className="hh-icon" aria-label={user ? "Account menu" : "Navigation menu"}
               aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
               {open ? <FiX /> : user ? (
@@ -128,7 +128,7 @@ export default function Navbar() {
             </button>
             {open && (
               <nav id="site-menu" aria-label="More links" className="hh-panel" onClick={() => setOpen(false)}>
-                <div className="grid lg:hidden">{navigation}</div>
+                <div className="grid min-[1120px]:hidden">{navigation}</div>
                 {user ? (
                   <>
                     <p className="truncate px-3 py-2 opacity-75">{user.displayName || user.email}</p>
