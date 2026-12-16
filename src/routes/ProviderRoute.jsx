@@ -9,17 +9,11 @@ const ProviderRoute = ({ children }) => {
   // 1. Handle the Loading state
   // This is crucial because if the page is refreshed, Firebase and
   // MongoDB take a second to tell us who the user is.
-  if (loading) {
-    return (
-      <div className="min-h-screen flex justify-center items-center">
-        <span className="loading loading-bars loading-lg text-primary"></span>
-      </div>
-    );
-  }
+  if (loading) return <p className="hh-wrap py-12" role="status">Checking your account…</p>;
 
   // 2. Check if the user exists and has the correct role
   // We allow 'provider' OR 'admin' to access these routes.
-  if (user && (user.role === "provider" || user.role === "admin")) {
+  if (user && !user.readOnly && (user.role === "provider" || user.role === "admin")) {
     return children;
   }
 

@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { priceOf } from "../../catalog";
+import React, { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -75,7 +76,7 @@ const FeaturedServices = () => {
           {/* Price Badge */}
           <div className="absolute top-4 left-4">
             <span className="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded-full shadow-lg">
-              ${service.price}
+              {priceOf(service)}
             </span>
           </div>
 

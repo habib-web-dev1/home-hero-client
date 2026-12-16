@@ -6,13 +6,7 @@ const AdminRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
   const location = useLocation();
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex justify-center items-center">
-        <span className="loading loading-bars loading-lg"></span>
-      </div>
-    );
-  }
+  if (loading) return <p className="hh-wrap py-12" role="status">Checking your account…</p>;
 
   if (user && user.role === "admin") {
     return children;

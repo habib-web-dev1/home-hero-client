@@ -1,0 +1,894 @@
+{
+  "providers": [
+    {
+      "id": "bd-team-01",
+      "name": "Shapla Home Care",
+      "city": "Dhaka",
+      "area": "Mirpur",
+      "email": "bd-team-01@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-02",
+      "name": "Karnaphuli Home Works",
+      "city": "Chattogram",
+      "area": "Panchlaish",
+      "email": "bd-team-02@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-03",
+      "name": "Uttara Light & Sound",
+      "city": "Dhaka",
+      "area": "Uttara",
+      "email": "bd-team-03@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-04",
+      "name": "Surma Cooling",
+      "city": "Sylhet",
+      "area": "Zindabazar",
+      "email": "bd-team-04@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-05",
+      "name": "Rongdhonu Finishes",
+      "city": "Dhaka",
+      "area": "Dhanmondi",
+      "email": "bd-team-05@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-06",
+      "name": "Rupsha Assembly",
+      "city": "Khulna",
+      "area": "Sonadanga",
+      "email": "bd-team-06@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-07",
+      "name": "Ghorbodol Transport",
+      "city": "Dhaka",
+      "area": "Mohammadpur",
+      "email": "bd-team-07@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-08",
+      "name": "Padma Planters",
+      "city": "Rajshahi",
+      "area": "Boalia",
+      "email": "bd-team-08@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-09",
+      "name": "Badda Water Works",
+      "city": "Dhaka",
+      "area": "Badda",
+      "email": "bd-team-09@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-10",
+      "name": "Jalalabad Electric",
+      "city": "Sylhet",
+      "area": "Ambarkhana",
+      "email": "bd-team-10@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-11",
+      "name": "Banani Air Care",
+      "city": "Dhaka",
+      "area": "Banani",
+      "email": "bd-team-11@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-12",
+      "name": "Pallabi Appliance Care",
+      "city": "Dhaka",
+      "area": "Mirpur",
+      "email": "bd-team-12@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-13",
+      "name": "Bay Breeze Cleaning",
+      "city": "Chattogram",
+      "area": "Agrabad",
+      "email": "bd-team-13@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-14",
+      "name": "Kirtankhola Plumbing",
+      "city": "Barishal",
+      "area": "Nathullabad",
+      "email": "bd-team-14@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-15",
+      "name": "Port City Installers",
+      "city": "Chattogram",
+      "area": "Halishahar",
+      "email": "bd-team-15@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-16",
+      "name": "Khulna Surface Care",
+      "city": "Khulna",
+      "area": "Khalishpur",
+      "email": "bd-team-16@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-17",
+      "name": "Varendra Woodworks",
+      "city": "Rajshahi",
+      "area": "Shaheb Bazar",
+      "email": "bd-team-17@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-18",
+      "name": "Dhap Home Repairs",
+      "city": "Rangpur",
+      "area": "Dhap",
+      "email": "bd-team-18@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-19",
+      "name": "Hillview Movers",
+      "city": "Chattogram",
+      "area": "Nasirabad",
+      "email": "bd-team-19@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-20",
+      "name": "Chhad Bagan Studio",
+      "city": "Dhaka",
+      "area": "Bashundhara",
+      "email": "bd-team-20@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-21",
+      "name": "Agargaon Computer Care",
+      "city": "Dhaka",
+      "area": "Agargaon",
+      "email": "bd-team-21@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-22",
+      "name": "Brahmaputra Device Care",
+      "city": "Mymensingh",
+      "area": "Ganginarpar",
+      "email": "bd-team-22@example.test",
+      "role": "provider"
+    },
+    {
+      "id": "bd-team-23",
+      "name": "Lalmatia Laundry",
+      "city": "Dhaka",
+      "area": "Lalmatia",
+      "email": "bd-team-23@example.test",
+      "role": "provider"
+    }
+  ],
+  "services": [
+    {
+      "id": "example-0",
+      "providerId": "bd-team-01",
+      "category": "Cleaning",
+      "name": "Apartment deep clean",
+      "price": 4500,
+      "currency": "BDT",
+      "unit": "Up to 900 sq ft",
+      "description": "Clean two bedrooms, one kitchen and one bathroom, including tiled floors, reachable surfaces and fixtures. Upholstery and exterior glass are separate.",
+      "image": "/bangladesh/service-1.webp"
+    },
+    {
+      "id": "example-1",
+      "providerId": "bd-team-02",
+      "category": "Plumbing",
+      "name": "Leaking tap repair",
+      "price": 600,
+      "currency": "BDT",
+      "unit": "One tap",
+      "description": "Locate the drip, replace a worn washer if supplied and check the flow. Replacement hardware is extra.",
+      "image": "/bangladesh/service-2.webp"
+    },
+    {
+      "id": "example-2",
+      "providerId": "bd-team-03",
+      "category": "Electrical",
+      "name": "Ceiling fan installation",
+      "price": 600,
+      "currency": "BDT",
+      "unit": "One fan",
+      "description": "Fit a customer-supplied fan to an existing ceiling hook and check the speed control. New wiring is excluded.",
+      "image": "/bangladesh/service-3.webp"
+    },
+    {
+      "id": "example-3",
+      "providerId": "bd-team-04",
+      "category": "HVAC",
+      "name": "Split AC servicing",
+      "price": 950,
+      "currency": "BDT",
+      "unit": "One unit up to 1.5 tons",
+      "description": "Wash the filters, clean accessible coil surfaces and check drainage. Refrigerant and replacement parts are excluded.",
+      "image": "/bangladesh/service-4.webp"
+    },
+    {
+      "id": "example-4",
+      "providerId": "bd-team-05",
+      "category": "Painting",
+      "name": "One-room wall refresh",
+      "price": 3600,
+      "currency": "BDT",
+      "unit": "Up to 300 sq ft of wall",
+      "description": "Cover the floor and apply two coats to sound interior walls. Labour only, excluding paint, ceiling and major repairs.",
+      "image": "/bangladesh/service-5.webp"
+    },
+    {
+      "id": "example-5",
+      "providerId": "bd-team-06",
+      "category": "Handyman",
+      "name": "Floating shelf mounting",
+      "price": 700,
+      "currency": "BDT",
+      "unit": "Two shelves",
+      "description": "Level and mount two supplied shelves on a suitable wall. Bring matching brackets and fixings.",
+      "image": "/bangladesh/service-6.webp"
+    },
+    {
+      "id": "example-6",
+      "providerId": "bd-team-07",
+      "category": "Moving",
+      "name": "Small apartment move",
+      "price": 8000,
+      "currency": "BDT",
+      "unit": "One trip within 8 km",
+      "description": "Move packed boxes and small furniture with a mini truck and two helpers. Assumes lift access at both ends. Packing and assembly are separate.",
+      "image": "/bangladesh/service-7.webp"
+    },
+    {
+      "id": "example-7",
+      "providerId": "bd-team-08",
+      "category": "Landscaping",
+      "name": "Balcony garden care",
+      "price": 1000,
+      "currency": "BDT",
+      "unit": "Up to eight planters",
+      "description": "Prune damaged leaves, loosen the topsoil and review watering needs. Plants, pots and soil are extra.",
+      "image": "/bangladesh/service-8.webp"
+    },
+    {
+      "id": "example-8",
+      "providerId": "bd-team-01",
+      "category": "Cleaning",
+      "name": "Kitchen degreasing",
+      "price": 1500,
+      "currency": "BDT",
+      "unit": "One kitchen",
+      "description": "Clean the hob, backsplash, worktops and cabinet fronts. Appliance interiors and chimney ducts are excluded.",
+      "image": "/bangladesh/service-9.webp"
+    },
+    {
+      "id": "example-9",
+      "providerId": "bd-team-09",
+      "category": "Plumbing",
+      "name": "Sink drain clearing",
+      "price": 1100,
+      "currency": "BDT",
+      "unit": "One sink",
+      "description": "Clear a local blockage in the sink trap and check water flow. Main drain work and replacement pipes are extra.",
+      "image": "/bangladesh/service-10.webp"
+    },
+    {
+      "id": "example-10",
+      "providerId": "bd-team-10",
+      "category": "Electrical",
+      "name": "Light fixture replacement",
+      "price": 450,
+      "currency": "BDT",
+      "unit": "One pendant",
+      "description": "Replace one hanging light at an existing ceiling point. The customer supplies the fitting and bulb.",
+      "image": "/bangladesh/service-11.webp"
+    },
+    {
+      "id": "example-11",
+      "providerId": "bd-team-11",
+      "category": "HVAC",
+      "name": "AC cooling inspection",
+      "price": 600,
+      "currency": "BDT",
+      "unit": "One split AC",
+      "description": "Check room temperature, airflow and basic controls and report possible causes of poor cooling. No repair or materials included.",
+      "image": "/bangladesh/service-12.webp"
+    },
+    {
+      "id": "example-12",
+      "providerId": "bd-team-02",
+      "category": "Window Cleaning",
+      "name": "Interior window wash",
+      "price": 1000,
+      "currency": "BDT",
+      "unit": "Six window panels",
+      "description": "Wash reachable indoor glass, wipe frames and remove debris from tracks. Excludes exterior access work.",
+      "image": "/bangladesh/service-13.webp"
+    },
+    {
+      "id": "example-13",
+      "providerId": "bd-team-12",
+      "category": "Appliance Cleaning",
+      "name": "Fridge deep clean",
+      "price": 850,
+      "currency": "BDT",
+      "unit": "One fridge up to 350 L",
+      "description": "Wash removable shelves and drawers and clean interior surfaces and door seals. Empty the unit before the visit.",
+      "image": "/bangladesh/service-14.webp"
+    },
+    {
+      "id": "example-14",
+      "providerId": "bd-team-13",
+      "category": "Cleaning",
+      "name": "Bathroom descaling",
+      "price": 850,
+      "currency": "BDT",
+      "unit": "One bathroom",
+      "description": "Scrub floor tiles and clean the basin, mirror, taps and toilet. Grout replacement and plumbing repairs are separate.",
+      "image": "/bangladesh/service-15.webp"
+    },
+    {
+      "id": "example-15",
+      "providerId": "bd-team-01",
+      "category": "Cleaning",
+      "name": "Fabric sofa shampoo",
+      "price": 1800,
+      "currency": "BDT",
+      "unit": "Three seats",
+      "description": "Vacuum and extract dirt from three fabric seats and backrests. Leather and specialist stain treatment are excluded.",
+      "image": "/bangladesh/service-16.webp"
+    },
+    {
+      "id": "example-16",
+      "providerId": "bd-team-09",
+      "category": "Plumbing",
+      "name": "Toilet installation",
+      "price": 2200,
+      "currency": "BDT",
+      "unit": "One floor-mounted unit",
+      "description": "Fit a supplied commode at a compatible existing outlet and test the flush. Excludes tile work and fittings.",
+      "image": "/bangladesh/service-17.webp"
+    },
+    {
+      "id": "example-17",
+      "providerId": "bd-team-02",
+      "category": "Plumbing",
+      "name": "Shower head replacement",
+      "price": 650,
+      "currency": "BDT",
+      "unit": "One shower head",
+      "description": "Change a hand shower or fixed head at an existing connection and check for leakage. Customer supplies the new set.",
+      "image": "/bangladesh/service-18.webp"
+    },
+    {
+      "id": "example-18",
+      "providerId": "bd-team-14",
+      "category": "Plumbing",
+      "name": "Washbasin fitting",
+      "price": 1900,
+      "currency": "BDT",
+      "unit": "One basin",
+      "description": "Fit a supplied basin, trap and tap at prepared water and waste points. Excludes masonry work and parts.",
+      "image": "/bangladesh/service-19.webp"
+    },
+    {
+      "id": "example-19",
+      "providerId": "bd-team-09",
+      "category": "Plumbing",
+      "name": "Exposed pipe leak repair",
+      "price": 1200,
+      "currency": "BDT",
+      "unit": "One accessible joint",
+      "description": "Repair one leaking connection on an exposed supply line and test the result. Materials and concealed pipe repairs are extra.",
+      "image": "/bangladesh/service-20.webp"
+    },
+    {
+      "id": "example-20",
+      "providerId": "bd-team-03",
+      "category": "Electrical",
+      "name": "Switch plate replacement",
+      "price": 300,
+      "currency": "BDT",
+      "unit": "One switch point",
+      "description": "Replace a damaged switch using a compatible customer-supplied unit. Excludes new cable runs and wall repairs.",
+      "image": "/bangladesh/service-21.webp"
+    },
+    {
+      "id": "example-21",
+      "providerId": "bd-team-10",
+      "category": "Electrical",
+      "name": "Wall socket replacement",
+      "price": 350,
+      "currency": "BDT",
+      "unit": "One outlet",
+      "description": "Replace one existing outlet and test the finished point. Socket and rewiring costs are separate.",
+      "image": "/bangladesh/service-22.webp"
+    },
+    {
+      "id": "example-22",
+      "providerId": "bd-team-03",
+      "category": "Electrical",
+      "name": "LED ceiling panel fitting",
+      "price": 400,
+      "currency": "BDT",
+      "unit": "One panel",
+      "description": "Mount a supplied LED panel at a prepared ceiling point. New cutouts and false ceiling repairs are excluded.",
+      "image": "/bangladesh/service-23.webp"
+    },
+    {
+      "id": "example-23",
+      "providerId": "bd-team-15",
+      "category": "Electrical",
+      "name": "Exhaust fan installation",
+      "price": 750,
+      "currency": "BDT",
+      "unit": "One extractor fan",
+      "description": "Fit a supplied exhaust fan in an existing opening with a nearby power point. Excludes cutting and ductwork.",
+      "image": "/bangladesh/service-24.webp"
+    },
+    {
+      "id": "example-24",
+      "providerId": "bd-team-11",
+      "category": "HVAC",
+      "name": "Split AC installation",
+      "price": 3200,
+      "currency": "BDT",
+      "unit": "One unit up to 1.5 tons",
+      "description": "Mount the supplied indoor and outdoor units and commission the system at a prepared site. Brackets, tubing and electrical work are separate.",
+      "image": "/bangladesh/service-25.webp"
+    },
+    {
+      "id": "example-25",
+      "providerId": "bd-team-04",
+      "category": "HVAC",
+      "name": "AC refrigerant pressure check",
+      "price": 850,
+      "currency": "BDT",
+      "unit": "One split system",
+      "description": "Inspect operating pressure and check for signs of leakage. Repair work and refrigerant are quoted separately.",
+      "image": "/bangladesh/service-26.webp"
+    },
+    {
+      "id": "example-26",
+      "providerId": "bd-team-04",
+      "category": "HVAC",
+      "name": "AC drain line clearing",
+      "price": 900,
+      "currency": "BDT",
+      "unit": "One accessible drain",
+      "description": "Clear a blocked condensate line and test water discharge. Pipe replacement and concealed access work are extra.",
+      "image": "/bangladesh/service-27.webp"
+    },
+    {
+      "id": "example-27",
+      "providerId": "bd-team-11",
+      "category": "HVAC",
+      "name": "AC remote and receiver diagnosis",
+      "price": 600,
+      "currency": "BDT",
+      "unit": "One controller pair",
+      "description": "Check the remote, receiver response and mode settings. Replacement remote and control boards are excluded.",
+      "image": "/bangladesh/service-28.webp"
+    },
+    {
+      "id": "example-28",
+      "providerId": "bd-team-12",
+      "category": "Appliance Cleaning",
+      "name": "Washing machine drum clean",
+      "price": 1200,
+      "currency": "BDT",
+      "unit": "One washer",
+      "description": "Clean the drum, detergent drawer, door seal and accessible filter. Excludes dismantling the tub or repairing the motor.",
+      "image": "/bangladesh/service-29.webp"
+    },
+    {
+      "id": "example-29",
+      "providerId": "bd-team-16",
+      "category": "Appliance Cleaning",
+      "name": "Microwave interior cleaning",
+      "price": 550,
+      "currency": "BDT",
+      "unit": "One countertop microwave",
+      "description": "Clean the cavity, removable turntable, door and exterior controls. Excludes electrical servicing.",
+      "image": "/bangladesh/service-30.webp"
+    },
+    {
+      "id": "example-30",
+      "providerId": "bd-team-01",
+      "category": "Appliance Cleaning",
+      "name": "Kitchen hood cleaning",
+      "price": 1300,
+      "currency": "BDT",
+      "unit": "One domestic hood",
+      "description": "Remove grease from washable filters, housing and accessible surfaces. Excludes duct cleaning and filter replacement.",
+      "image": "/bangladesh/service-31.webp"
+    },
+    {
+      "id": "example-31",
+      "providerId": "bd-team-12",
+      "category": "Appliance Cleaning",
+      "name": "Water purifier filter service",
+      "price": 700,
+      "currency": "BDT",
+      "unit": "One three-stage purifier",
+      "description": "Clean the filter housings and fit customer-provided cartridges. Excludes replacement parts and laboratory testing.",
+      "image": "/bangladesh/service-32.webp"
+    },
+    {
+      "id": "example-32",
+      "providerId": "bd-team-13",
+      "category": "Cleaning",
+      "name": "Carpet extraction wash",
+      "price": 1200,
+      "currency": "BDT",
+      "unit": "Up to 60 sq ft",
+      "description": "Vacuum and shampoo one standard synthetic rug. Delicate fibres and heavy stain removal need separate assessment.",
+      "image": "/bangladesh/service-33.webp"
+    },
+    {
+      "id": "example-33",
+      "providerId": "bd-team-01",
+      "category": "Cleaning",
+      "name": "Mattress surface clean",
+      "price": 1400,
+      "currency": "BDT",
+      "unit": "One queen mattress",
+      "description": "Vacuum and extract dirt from the top and sides of one fabric mattress. Allow time for drying after the visit.",
+      "image": "/bangladesh/service-34.webp"
+    },
+    {
+      "id": "example-34",
+      "providerId": "bd-team-13",
+      "category": "Cleaning",
+      "name": "Dining chair shampoo",
+      "price": 1000,
+      "currency": "BDT",
+      "unit": "Four upholstered chairs",
+      "description": "Vacuum and clean fabric seats and backs. Wood refinishing and leather treatment are excluded.",
+      "image": "/bangladesh/service-35.webp"
+    },
+    {
+      "id": "example-35",
+      "providerId": "bd-team-16",
+      "category": "Cleaning",
+      "name": "Tile floor machine scrub",
+      "price": 2500,
+      "currency": "BDT",
+      "unit": "Up to 500 sq ft",
+      "description": "Machine-clean a cleared ceramic tile floor and remove wash residue. Excludes marble polishing and furniture removal.",
+      "image": "/bangladesh/service-36.webp"
+    },
+    {
+      "id": "example-36",
+      "providerId": "bd-team-06",
+      "category": "Handyman",
+      "name": "Bed frame assembly",
+      "price": 1000,
+      "currency": "BDT",
+      "unit": "One double bed",
+      "description": "Assemble a dismantled wooden bed using its original hardware and check stability. New fittings cost extra.",
+      "image": "/bangladesh/service-37.webp"
+    },
+    {
+      "id": "example-37",
+      "providerId": "bd-team-17",
+      "category": "Handyman",
+      "name": "Wardrobe assembly",
+      "price": 1800,
+      "currency": "BDT",
+      "unit": "One two-door wardrobe",
+      "description": "Assemble the supplied panels, shelves and handles and adjust the doors. No cutting or new hardware included.",
+      "image": "/bangladesh/service-38.webp"
+    },
+    {
+      "id": "example-38",
+      "providerId": "bd-team-06",
+      "category": "Handyman",
+      "name": "Study desk assembly",
+      "price": 750,
+      "currency": "BDT",
+      "unit": "One flat-pack desk",
+      "description": "Build the supplied desk and fit up to two drawers using the kit hardware. Excludes wall anchoring.",
+      "image": "/bangladesh/service-39.webp"
+    },
+    {
+      "id": "example-39",
+      "providerId": "bd-team-17",
+      "category": "Handyman",
+      "name": "Wooden chair joint repair",
+      "price": 600,
+      "currency": "BDT",
+      "unit": "One chair",
+      "description": "Reinforce loose joints and tighten existing fasteners. Broken legs, new timber and upholstery are excluded.",
+      "image": "/bangladesh/service-40.webp"
+    },
+    {
+      "id": "example-40",
+      "providerId": "bd-team-18",
+      "category": "Handyman",
+      "name": "Door handle fitting",
+      "price": 650,
+      "currency": "BDT",
+      "unit": "One door",
+      "description": "Replace a handle set in an existing matching opening. Customer supplies the handle and fittings.",
+      "image": "/bangladesh/service-41.webp"
+    },
+    {
+      "id": "example-41",
+      "providerId": "bd-team-06",
+      "category": "Handyman",
+      "name": "Curtain rod mounting",
+      "price": 700,
+      "currency": "BDT",
+      "unit": "Two rods",
+      "description": "Measure and fit two customer-supplied curtain rods and brackets. Curtains and special anchors are separate.",
+      "image": "/bangladesh/service-42.webp"
+    },
+    {
+      "id": "example-42",
+      "providerId": "bd-team-15",
+      "category": "Handyman",
+      "name": "TV wall mounting",
+      "price": 1200,
+      "currency": "BDT",
+      "unit": "One TV up to 55 inches",
+      "description": "Mount a compatible customer-supplied bracket and television on a suitable wall. Cable concealment is excluded.",
+      "image": "/bangladesh/service-43.webp"
+    },
+    {
+      "id": "example-43",
+      "providerId": "bd-team-18",
+      "category": "Handyman",
+      "name": "Cabinet hinge adjustment",
+      "price": 500,
+      "currency": "BDT",
+      "unit": "Up to four hinges",
+      "description": "Align two cabinet doors and tighten or adjust existing hinges. Replacement hinges and damaged wood repairs cost extra.",
+      "image": "/bangladesh/service-44.webp"
+    },
+    {
+      "id": "example-44",
+      "providerId": "bd-team-05",
+      "category": "Painting",
+      "name": "Accent wall painting",
+      "price": 1800,
+      "currency": "BDT",
+      "unit": "One wall up to 120 sq ft",
+      "description": "Mask nearby edges and apply two coats of a single customer-supplied colour. Decorative patterns are extra.",
+      "image": "/bangladesh/service-45.webp"
+    },
+    {
+      "id": "example-45",
+      "providerId": "bd-team-17",
+      "category": "Painting",
+      "name": "Wooden door varnishing",
+      "price": 1400,
+      "currency": "BDT",
+      "unit": "One door, both faces",
+      "description": "Lightly sand and apply a clear finish to a sound wooden door. Labour only. Varnish and stripping old paint are separate.",
+      "image": "/bangladesh/service-46.webp"
+    },
+    {
+      "id": "example-46",
+      "providerId": "bd-team-05",
+      "category": "Painting",
+      "name": "Balcony railing repaint",
+      "price": 1600,
+      "currency": "BDT",
+      "unit": "Up to 15 linear feet",
+      "description": "Prepare accessible metal railing surfaces and repaint with supplied primer and enamel. No welding or structural repairs.",
+      "image": "/bangladesh/service-47.webp"
+    },
+    {
+      "id": "example-47",
+      "providerId": "bd-team-18",
+      "category": "Painting",
+      "name": "Small plaster patch repair",
+      "price": 900,
+      "currency": "BDT",
+      "unit": "Up to 8 sq ft",
+      "description": "Fill and smooth minor surface damage on one dry interior wall. Excludes moisture treatment, paint and materials.",
+      "image": "/bangladesh/service-48.webp"
+    },
+    {
+      "id": "example-48",
+      "providerId": "bd-team-07",
+      "category": "Moving",
+      "name": "Local pickup hire",
+      "price": 2500,
+      "currency": "BDT",
+      "unit": "One trip within 6 km",
+      "description": "Provide a small pickup and driver for packed household items. Loading labour, extra stops and tolls are excluded.",
+      "image": "/bangladesh/service-49.webp"
+    },
+    {
+      "id": "example-49",
+      "providerId": "bd-team-19",
+      "category": "Moving",
+      "name": "Two-bedroom home move",
+      "price": 12500,
+      "currency": "BDT",
+      "unit": "One trip within 10 km",
+      "description": "Move packed belongings in a covered truck with three helpers. Lift access required. Excludes fragile packing and dismantling.",
+      "image": "/bangladesh/service-50.webp"
+    },
+    {
+      "id": "example-50",
+      "providerId": "bd-team-19",
+      "category": "Moving",
+      "name": "Kitchen packing assistance",
+      "price": 1500,
+      "currency": "BDT",
+      "unit": "Up to ten cartons",
+      "description": "Pack dishes and cookware and label each box by contents. Customer supplies cartons and wrapping. Transport is separate.",
+      "image": "/bangladesh/service-51.webp"
+    },
+    {
+      "id": "example-51",
+      "providerId": "bd-team-07",
+      "category": "Moving",
+      "name": "Wardrobe relocation",
+      "price": 1800,
+      "currency": "BDT",
+      "unit": "One wardrobe in the same building",
+      "description": "Two helpers move a freestanding wardrobe between lift-accessible rooms or floors. Excludes dismantling and transport by truck.",
+      "image": "/bangladesh/service-52.webp"
+    },
+    {
+      "id": "example-52",
+      "providerId": "bd-team-08",
+      "category": "Landscaping",
+      "name": "Indoor plant repotting",
+      "price": 800,
+      "currency": "BDT",
+      "unit": "Six small pots",
+      "description": "Transfer plants to supplied pots and refresh the growing medium. Pots, soil and fertiliser are separate.",
+      "image": "/bangladesh/service-53.webp"
+    },
+    {
+      "id": "example-53",
+      "providerId": "bd-team-20",
+      "category": "Landscaping",
+      "name": "Rooftop vegetable bed setup",
+      "price": 2500,
+      "currency": "BDT",
+      "unit": "Two prepared raised beds",
+      "description": "Arrange supplied planters, fill them with supplied growing medium and transplant seedlings. No roof construction or waterproofing.",
+      "image": "/bangladesh/service-54.webp"
+    },
+    {
+      "id": "example-54",
+      "providerId": "bd-team-20",
+      "category": "Landscaping",
+      "name": "Small lawn mowing",
+      "price": 1500,
+      "currency": "BDT",
+      "unit": "Up to 800 sq ft",
+      "description": "Cut grass, trim accessible edges and collect clippings on site. Off-site waste removal is excluded.",
+      "image": "/bangladesh/service-55.webp"
+    },
+    {
+      "id": "example-55",
+      "providerId": "bd-team-08",
+      "category": "Landscaping",
+      "name": "Shrub and hedge shaping",
+      "price": 1000,
+      "currency": "BDT",
+      "unit": "Up to 20 linear feet",
+      "description": "Trim low shrubs, shape the hedge and bag cuttings. Tree work and hauling away waste are separate.",
+      "image": "/bangladesh/service-56.webp"
+    },
+    {
+      "id": "example-56",
+      "providerId": "bd-team-21",
+      "category": "Computer Care",
+      "name": "Desktop PC maintenance",
+      "price": 900,
+      "currency": "BDT",
+      "unit": "One desktop",
+      "description": "Clean dust from the case and fans and check startup and storage health. Replacement hardware and licences are excluded.",
+      "image": "/bangladesh/service-57.webp"
+    },
+    {
+      "id": "example-57",
+      "providerId": "bd-team-22",
+      "category": "Computer Care",
+      "name": "Laptop keyboard fitting",
+      "price": 1000,
+      "currency": "BDT",
+      "unit": "One laptop",
+      "description": "Fit a compatible customer-supplied keyboard and test the keys. Excludes soldering and replacement of the entire top case.",
+      "image": "/bangladesh/service-58.webp"
+    },
+    {
+      "id": "example-58",
+      "providerId": "bd-team-21",
+      "category": "Computer Care",
+      "name": "Home Wi-Fi router setup",
+      "price": 600,
+      "currency": "BDT",
+      "unit": "One router",
+      "description": "Set up an existing internet connection on a supplied router and connect up to three devices. Excludes cabling and ISP charges.",
+      "image": "/bangladesh/service-59.webp"
+    },
+    {
+      "id": "example-59",
+      "providerId": "bd-team-22",
+      "category": "Computer Care",
+      "name": "Home printer setup",
+      "price": 750,
+      "currency": "BDT",
+      "unit": "One printer and two computers",
+      "description": "Install compatible drivers and test printing on the existing home network. Ink and repairs are excluded.",
+      "image": "/bangladesh/service-60.webp"
+    },
+    {
+      "id": "example-60",
+      "providerId": "bd-team-15",
+      "category": "Security",
+      "name": "Indoor CCTV camera fitting",
+      "price": 900,
+      "currency": "BDT",
+      "unit": "One camera",
+      "description": "Fit a supplied indoor camera at a prepared point and confirm the requested view with the owner. Cabling and storage are separate.",
+      "image": "/bangladesh/service-61.webp"
+    },
+    {
+      "id": "example-61",
+      "providerId": "bd-team-03",
+      "category": "Security",
+      "name": "Video doorbell installation",
+      "price": 1100,
+      "currency": "BDT",
+      "unit": "One doorbell",
+      "description": "Mount a supplied video doorbell using existing compatible connections and pair the owner's phone. No new cabling included.",
+      "image": "/bangladesh/service-62.webp"
+    },
+    {
+      "id": "example-62",
+      "providerId": "bd-team-23",
+      "category": "Laundry",
+      "name": "Shirt ironing",
+      "price": 300,
+      "currency": "BDT",
+      "unit": "15 cotton shirts",
+      "description": "Press clean, dry cotton shirts and return them folded. Excludes washing, delicate fabrics and delivery.",
+      "image": "/bangladesh/service-63.webp"
+    },
+    {
+      "id": "example-63",
+      "providerId": "bd-team-23",
+      "category": "Laundry",
+      "name": "Wash and fold",
+      "price": 500,
+      "currency": "BDT",
+      "unit": "Up to 5 kg",
+      "description": "Wash, dry and fold everyday machine-washable clothes. Excludes dry cleaning, ironing, stain treatment and express pickup.",
+      "image": "/bangladesh/service-64.webp"
+    }
+  ]
+}

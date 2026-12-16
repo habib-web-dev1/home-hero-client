@@ -1,0 +1,39 @@
+.plan-tabs,.plan-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.plan-tabs { border-bottom:1px solid var(--hh-line); padding-bottom:16px; }
+.plan-tabs a,.plan-actions button,.plan-links a {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  font-weight:700; font-size:.9rem; padding:11px 15px; border-radius:12px;
+}
+.plan-tabs a.active,.plan-tabs a:hover,.plan-actions [aria-pressed=true],.plan-links a {
+  color:var(--hh-accent); background:var(--hh-soft);
+}
+.plan-actions { border-top:1px solid var(--hh-line); padding:8px; gap:4px; }
+.plan-actions button { flex:1; padding:10px 4px; font-size:.82rem; }
+.plan-actions button:hover { color:var(--hh-accent); }
+.plan-card { display:flex; flex-direction:column; min-width:0; border:1px solid var(--hh-line); border-radius:20px; overflow:hidden; }
+.plan-card .market-card { flex:1; border:0; border-radius:0; box-shadow:none; }
+.plan-card:hover { border-color:var(--hh-accent); }
+.plan-card .market-card:focus-visible { outline-offset:-3px; }
+.plan-links { display:flex; flex-wrap:wrap; gap:10px; }
+.plan-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.plan-match { display:flex; flex-direction:column; gap:18px; padding:clamp(20px,4vw,46px); background:var(--hh-soft); border-radius:22px; }
+.plan-match .db-panel { padding:16px; }
+.plan-estimate input { width:100%; accent-color:var(--hh-accent); margin:14px 0; }
+.plan-estimate label,.plan-estimate output { display:block; margin-top:10px; }
+.plan-estimate output { color:var(--hh-accent); font-weight:800; }
+.plan-estimate p { font-size:.85rem; }
+.plan-compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.plan-compare article { display:flex; flex-direction:column; }
+.plan-compare dt { margin-top:14px; font-size:.8rem; font-weight:700; color:var(--hh-accent); }
+.plan-compare dl { margin-bottom:20px; }
+.plan-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; text-align:center; margin-top:14px; }
+.plan-days span { font-size:.8rem; font-weight:700; padding-block:5px; }
+.plan-days button { position:relative; border-radius:12px; height:44px; }
+.plan-days button:hover { background:var(--hh-soft); }
+.plan-days button[aria-pressed=true] { color:white; background:#047857; }
+.plan-days .has-task::after { content:""; position:absolute; bottom:4px; width:6px; height:6px; left:calc(50% - 3px); border-radius:100%; background:#f59e0b; }
+@media(max-width:800px) {
+  .plan-split,.plan-compare { grid-template-columns:minmax(0,1fr); }
+  .plan-tabs { display:grid; grid-template-columns:1fr 1fr; }
+  .plan-tabs a { padding:12px 3px; font-size:.8rem; }
+}

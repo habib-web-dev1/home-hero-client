@@ -1,147 +1,95 @@
-import { NavLink, Outlet, Link } from "react-router";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { NavLink, Outlet, Link, useLocation, useNavigate } from "react-router";
+import { FiArrowUpRight, FiCalendar, FiClipboard, FiGrid, FiMail, FiLogOut, FiMenu, FiMoon, FiPlusCircle, FiSun, FiTool, FiUser, FiUsers, FiX } from "react-icons/fi";
+import { toast } from "react-toastify";
+import Brand from "./Brand";
+import { useAuth } from "../context/useAuth";
 
-const DashboardLayout = () => {
-  const { user } = useContext(AuthContext);
-  const role = user?.role || "user";
-
-  const activeClass = ({ isActive }) =>
-    `p-2 rounded transition-colors flex items-center gap-2 ${
-      isActive ? "bg-primary text-white" : "hover:bg-slate-700 text-gray-300"
-    }`;
-
+function Navigation({ close }) {
+  const { user, logOut } = useAuth();
+  const navigate = useNavigate();
+  const links = [
+    ["", "Overview", FiGrid], ["my-bookings", "My bookings", FiCalendar],
+    ["profile", "Profile", FiUser],
+  ];
+  const tools = [
+    ["requests", "Service requests", FiClipboard], ["my-services", "My services", FiTool],
+    ["add-service", "Add service", FiPlusCircle],
+  ];
+  function renderLink([path, label, Icon]) {
+    return <NavLink end key={path} to={path ? "/dashboard/" + path : "/dashboard"} onClick={close}>
+      <Icon />{label}
+    </NavLink>;
+  }
+  async function leave() {
+    try {
+      await logOut();
+      if (user?.demo) return;
+      navigate("/", { replace: true });
+    } catch { toast.error("Could not sign out. Please try again."); }
+  }
   return (
-    <div className="flex min-h-screen bg-gray-100 font-sans">
-      {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-white p-5 flex flex-col shadow-xl">
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold text-white tracking-tight">
-            Home<span className="text-primary">Hero</span>
-          </h2>
-          <p className="text-xs text-slate-400 mt-1 uppercase tracking-widest font-semibold">
-            {role} Dashboard
-          </p>
-        </div>
-
-        <nav className="flex flex-col gap-2 flex-1">
-          {/* COMMON FOR ALL LOGGED IN USERS */}
-          <p className="text-[10px] uppercase text-slate-500 font-bold ml-2 mt-4">
-            Dashboard
-          </p>
-          <NavLink to="/dashboard" end className={activeClass}>
-            📊 Overview
-          </NavLink>
-          <NavLink to="/dashboard/profile" className={activeClass}>
-            👤 Profile
-          </NavLink>
-
-          {/* USER SECTION - Show for users and admins */}
-          {(role === "user" || role === "admin") && (
-            <>
-              <p className="text-[10px] uppercase text-blue-400 font-bold ml-2 mt-6">
-                Customer Features
-              </p>
-              <NavLink to="/dashboard/my-bookings" className={activeClass}>
-                📅 My Bookings
-              </NavLink>
-            </>
-          )}
-
-          {/* PROVIDER SECTION - Show for providers and admins */}
-          {(role === "provider" || role === "admin") && (
-            <>
-              <p className="text-[10px] uppercase text-green-400 font-bold ml-2 mt-6">
-                Provider Features
-              </p>
-              <NavLink to="/dashboard/add-service" className={activeClass}>
-                ➕ Add Service
-              </NavLink>
-              <NavLink to="/dashboard/my-services" className={activeClass}>
-                🛠️ My Services
-              </NavLink>
-            </>
-          )}
-
-          {/* ADMIN ONLY SECTION */}
-          {role === "admin" && (
-            <>
-              <p className="text-[10px] uppercase text-red-400 font-bold ml-2 mt-6">
-                Admin Controls
-              </p>
-              <NavLink to="/dashboard/manage-users" className={activeClass}>
-                👥 Manage Users
-              </NavLink>
-              <NavLink to="/dashboard/analytics" className={activeClass}>
-                📈 Analytics
-              </NavLink>
-              <NavLink to="/dashboard/settings" className={activeClass}>
-                ⚙️ Platform Settings
-              </NavLink>
-            </>
-          )}
-
-          {/* ROLE INDICATOR */}
-          <div className="mt-6 p-3 bg-slate-800 rounded-lg border border-slate-700">
-            <p className="text-xs text-slate-400 mb-1">Current Role</p>
-            <div className="flex items-center gap-2">
-              <div
-                className={`w-2 h-2 rounded-full ${
-                  role === "admin"
-                    ? "bg-red-400"
-                    : role === "provider"
-                    ? "bg-green-400"
-                    : "bg-blue-400"
-                }`}
-              ></div>
-              <span
-                className={`text-sm font-semibold capitalize ${
-                  role === "admin"
-                    ? "text-red-400"
-                    : role === "provider"
-                    ? "text-green-400"
-                    : "text-blue-400"
-                }`}
-              >
-                {role}
-              </span>
-            </div>
-          </div>
-        </nav>
-
-        {/* Footer Link to Website */}
-        <div className="mt-auto pt-4 border-t border-slate-800">
-          <Link
-            to="/"
-            className="text-sm text-slate-400 hover:text-white flex items-center gap-2 p-2"
-          >
-            🏠 Back to Home
-          </Link>
-        </div>
-      </aside>
-
-      {/* Content Area */}
-      <main className="flex-1 overflow-y-auto">
-        {/* Top Navbar Placeholder */}
-        <header className="bg-white h-16 shadow-sm flex items-center justify-end px-8">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-gray-700">
-              {user?.displayName}
-            </span>
-            <img
-              src={user?.photoURL}
-              alt="profile"
-              className="w-8 h-8 rounded-full border"
-            />
-          </div>
-        </header>
-
-        <div className="p-8">
-          <Outlet />
-        </div>
-      </main>
+    <div className="db-navigation">
+      <div className="flex items-center justify-between"><Brand />
+        {close && <button className="hh-icon" aria-label="Close navigation" onClick={close}><FiX /></button>}
+      </div>
+      <nav aria-label="Dashboard">
+        <h2>Account</h2>{links.map(renderLink)}
+        {!user.readOnly && ["provider", "admin"].includes(user.role) && <><h2>Provider</h2>{tools.map(renderLink)}</>}
+        {user.role === "admin" && <><h2>Administration</h2>{renderLink(["manage-users", "Manage users", FiUsers])}
+          {renderLink(["inbox", "Contact inbox", FiMail])}</>}
+      </nav>
+      <div className="db-exit">
+        <Link to="/planner/calendar"><FiCalendar />Home planner</Link>
+        <Link to="/services"><FiArrowUpRight />Browse services</Link>
+        <button onClick={leave}><FiLogOut />Sign out</button>
+      </div>
     </div>
   );
-};
+}
 
-export default DashboardLayout;
+export default function DashboardLayout() {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  const drawer = useRef(null);
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark");
+  useEffect(() => {
+    document.title = "Dashboard | HomeHero";
+    drawer.current.close();
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 1024px)");
+    const dismiss = () => { if (wide.matches) drawer.current?.close(); };
+    wide.addEventListener("change", dismiss);
+    return () => wide.removeEventListener("change", dismiss);
+  }, []);
+  function toggleTheme() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try { localStorage.setItem("theme", theme); } catch { /* Session only */ }
+  }
+  return (
+    <div className="db-shell">
+      <aside className="db-side"><Navigation /></aside>
+      <dialog ref={drawer} className="db-drawer" aria-label="Dashboard navigation"
+        onClick={e => { if (e.target === drawer.current) drawer.current.close(); }}>
+        <Navigation close={() => drawer.current.close()} />
+      </dialog>
+      <div className="min-w-0">
+        <header className="db-header">
+          <button className="lg:hidden p-2 text-xl" aria-label="Open navigation" onClick={() => drawer.current.showModal()}><FiMenu /></button>
+          <span className="capitalize font-bold">{user.role === "user" ? "Customer" : user.role} dashboard</span>
+          <button className="hh-icon ml-auto" aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={toggleTheme}>
+            {dark ? <FiSun /> : <FiMoon />}
+          </button>
+          <Link className="db-avatar" to="/dashboard/profile" aria-label="Open profile">
+            {(user.displayName || user.email).slice(0, 1).toUpperCase()}
+          </Link>
+        </header>
+        <main className="db-main"><Suspense fallback={<p className="hh-wrap py-12" role="status">Loading…</p>}><Outlet /></Suspense></main>
+      </div>
+    </div>
+  );
+}

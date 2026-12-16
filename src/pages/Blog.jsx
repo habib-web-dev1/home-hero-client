@@ -1,345 +1,86 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  FiCalendar,
-  FiUser,
-  FiClock,
-  FiArrowRight,
-  FiSearch,
-  FiTag,
-} from "react-icons/fi";
+import { useState } from "react";
+import { Link, useParams } from "react-router";
+import { FiArrowLeft, FiArrowRight, FiCalendar, FiClipboard, FiColumns, FiTruck } from "react-icons/fi";
+import ErrorPage from "./ErrorPage";
 
-const Blog = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+const guides = [
+  {
+    slug: "cleaning-quotes", topic: "Cleaning", icon: FiColumns,
+    title: "What does a deep clean include?",
+    intro: "Two listings can both say “deep clean” and cover different rooms. A short checklist makes them easier to compare.",
+    sections: [
+      ["Start with rooms", "Write down the rooms you want cleaned and the surfaces that matter most. A two-bedroom apartment with one bathroom is a clearer starting point than a request to clean the whole flat."],
+      ["Look for the missing work", "Check whether the listing mentions cabinet interiors, window tracks, the space behind appliances or balcony floors. Add any missing items to your questions for the provider."],
+      ["Make a shortlist", "Select Compare on up to three listings. Read each scope beside the price. If one includes the kitchen exhaust cover and another does not, ask what it would cost to add it before deciding."],
+    ], link: "/services?category=Cleaning", action: "Compare cleaning services",
+  },
+  {
+    slug: "care-routine", topic: "Planning", icon: FiCalendar,
+    title: "Build a home care calendar you’ll use",
+    intro: "Start with one task you keep forgetting. Give it a date and a clear finish line.",
+    sections: [
+      ["Choose a visible result", "Replace a broad task like “sort out the balcony” with “repot the two plants by the door.” Small tasks make it easier to decide whether you need help."],
+      ["Give recurring work a rhythm", "Choose a repeat interval that fits your home. For example, schedule a monthly review of household supplies and a quarterly review of jobs that need a provider."],
+      ["Close the loop", "Open the calendar when planning your week. Mark finished tasks done to advance their next date. The calendar keeps your list inside HomeHero and does not send notifications."],
+    ], link: "/planner/calendar", action: "Plan a task",
+  },
+  {
+    slug: "moving-day", topic: "Moving", icon: FiTruck,
+    title: "Give movers the details that change a quote",
+    intro: "The distance between homes is only part of a move. Stairs, parking and packing can change the job.",
+    sections: [
+      ["Count the bulky pieces", "List large furniture separately from packed boxes. Note which pieces come apart and whether you need the team to reassemble them."],
+      ["Describe access at both ends", "Mention the floor, lift access and how far the vehicle can park from each entrance. Check building rules for loading times before requesting a date."],
+      ["Check the handoff", "Confirm who supplies packing materials and who will unpack. Keep a list of items that travel separately so the team knows what to leave behind."],
+    ], link: "/services?category=Moving", action: "Find moving services",
+  },
+  {
+    slug: "visit-notes", topic: "Planning", icon: FiClipboard,
+    title: "Write a useful note for a service visit",
+    intro: "A good visit note answers three questions. Where is the job, what changed, and what result do you want?",
+    sections: [
+      ["Name the exact spot", "Write “kitchen sink beside the balcony” instead of “sink.” Add the number of fixtures or rooms if more than one needs attention."],
+      ["Describe what you notice", "For example, “Water collects under the sink after the tap runs. It started last weekend.” This gives the provider useful context without guessing the cause."],
+      ["Separate directions from the job", "Put the address in the address field. Use instructions for access notes and the task itself. Leave private entry codes out of the message."],
+    ], link: "/planner/finder", action: "Find the right service",
+  },
+];
 
-  const categories = [
-    { id: "all", name: "All Posts" },
-    { id: "home-maintenance", name: "Home Maintenance" },
-    { id: "cleaning-tips", name: "Cleaning Tips" },
-    { id: "diy", name: "DIY Projects" },
-    { id: "seasonal", name: "Seasonal Care" },
-    { id: "safety", name: "Safety Tips" },
-  ];
-
-  const blogPosts = [
-    {
-      id: 1,
-      title: "10 Essential Home Maintenance Tasks for Spring",
-      excerpt:
-        "Get your home ready for the warmer months with these crucial maintenance tasks that will save you money and prevent costly repairs.",
-      image:
-        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop",
-      author: "Sarah Johnson",
-      date: "March 15, 2024",
-      readTime: "5 min read",
-      category: "home-maintenance",
-      featured: true,
-    },
-    {
-      id: 2,
-      title: "The Ultimate Guide to Deep Cleaning Your Kitchen",
-      excerpt:
-        "Transform your kitchen with our comprehensive deep cleaning checklist. Learn professional techniques that will make your kitchen sparkle.",
-      image:
-        "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop",
-      author: "Mike Rodriguez",
-      date: "March 12, 2024",
-      readTime: "8 min read",
-      category: "cleaning-tips",
-      featured: false,
-    },
-    {
-      id: 3,
-      title: "DIY Plumbing: When to Call a Professional",
-      excerpt:
-        "Learn which plumbing issues you can tackle yourself and when it's time to call in the experts. Safety first!",
-      image:
-        "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&h=400&fit=crop",
-      author: "Emily Chen",
-      date: "March 10, 2024",
-      readTime: "6 min read",
-      category: "diy",
-      featured: false,
-    },
-    {
-      id: 4,
-      title: "Preparing Your HVAC System for Summer",
-      excerpt:
-        "Beat the heat with proper HVAC maintenance. These simple steps will ensure your system runs efficiently all summer long.",
-      image:
-        "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=400&fit=crop",
-      author: "David Park",
-      date: "March 8, 2024",
-      readTime: "7 min read",
-      category: "seasonal",
-      featured: false,
-    },
-    {
-      id: 5,
-      title: "Electrical Safety: Warning Signs Every Homeowner Should Know",
-      excerpt:
-        "Protect your family and property by recognizing these critical electrical warning signs that require immediate attention.",
-      image:
-        "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop",
-      author: "Lisa Thompson",
-      date: "March 5, 2024",
-      readTime: "4 min read",
-      category: "safety",
-      featured: false,
-    },
-    {
-      id: 6,
-      title: "5 Budget-Friendly Ways to Refresh Your Home's Exterior",
-      excerpt:
-        "Boost your curb appeal without breaking the bank. These affordable improvements will make a big impact on your home's appearance.",
-      image:
-        "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&h=400&fit=crop",
-      author: "James Wilson",
-      date: "March 3, 2024",
-      readTime: "6 min read",
-      category: "diy",
-      featured: false,
-    },
-  ];
-
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesSearch =
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory =
-      selectedCategory === "all" || post.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
-
-  const featuredPost = blogPosts.find((post) => post.featured);
-  const regularPosts = filteredPosts.filter((post) => !post.featured);
-
-  return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="section-padding bg-gradient-to-br from-green-600 via-blue-600 to-purple-600 text-white">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              HomeHero Blog
-            </h1>
-            <p className="text-xl md:text-2xl text-green-100 leading-relaxed">
-              Expert tips, guides, and insights to help you maintain and improve
-              your home. From DIY projects to professional advice, we've got you
-              covered.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Search and Filter */}
-      <section className="py-12 bg-white dark:bg-slate-900">
-        <div className="container-custom">
-          <div className="flex flex-col md:flex-row gap-6 items-center justify-between">
-            {/* Search */}
-            <div className="relative flex-1 max-w-md">
-              <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Search articles..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border border-gray-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-white"
-              />
-            </div>
-
-            {/* Categories */}
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
-                    selectedCategory === category.id
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700"
-                  }`}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Post */}
-      {featuredPost && selectedCategory === "all" && !searchTerm && (
-        <section className="py-12 bg-gray-50 dark:bg-slate-800/50">
-          <div className="container-custom">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-2xl"
-            >
-              <div className="grid lg:grid-cols-2 gap-0">
-                <div className="relative h-64 lg:h-auto">
-                  <img
-                    src={featuredPost.image}
-                    alt={featuredPost.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded-full">
-                      Featured
-                    </span>
-                  </div>
-                </div>
-                <div className="p-8 lg:p-12 flex flex-col justify-center">
-                  <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
-                    <div className="flex items-center gap-1">
-                      <FiUser className="w-4 h-4" />
-                      {featuredPost.author}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <FiCalendar className="w-4 h-4" />
-                      {featuredPost.date}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <FiClock className="w-4 h-4" />
-                      {featuredPost.readTime}
-                    </div>
-                  </div>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-                    {featuredPost.title}
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
-                    {featuredPost.excerpt}
-                  </p>
-                  <button className="inline-flex items-center gap-2 text-green-600 dark:text-green-400 font-semibold hover:gap-3 transition-all duration-200">
-                    Read Full Article
-                    <FiArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      )}
-
-      {/* Blog Posts Grid */}
-      <section className="section-padding bg-white dark:bg-slate-900">
-        <div className="container-custom">
-          {regularPosts.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {regularPosts.map((post, index) => (
-                <motion.article
-                  key={post.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-slate-700 group"
-                >
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-gray-900 text-xs font-medium rounded-full flex items-center gap-1">
-                        <FiTag className="w-3 h-3" />
-                        {
-                          categories.find((cat) => cat.id === post.category)
-                            ?.name
-                        }
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mb-3">
-                      <div className="flex items-center gap-1">
-                        <FiUser className="w-3 h-3" />
-                        {post.author}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <FiCalendar className="w-3 h-3" />
-                        {post.date}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <FiClock className="w-3 h-3" />
-                        {post.readTime}
-                      </div>
-                    </div>
-
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors duration-200">
-                      {post.title}
-                    </h3>
-
-                    <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">
-                      {post.excerpt}
-                    </p>
-
-                    <button className="inline-flex items-center gap-2 text-green-600 dark:text-green-400 font-medium text-sm hover:gap-3 transition-all duration-200">
-                      Read More
-                      <FiArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16">
-              <div className="w-24 h-24 bg-gray-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6">
-                <FiSearch className="w-12 h-12 text-gray-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                No articles found
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400">
-                Try adjusting your search terms or browse different categories.
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Newsletter CTA */}
-      <section className="section-padding bg-gradient-to-r from-green-600 to-blue-600 text-white">
-        <div className="container-custom text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-3xl font-bold mb-4">
-              Stay Updated with Our Latest Tips
-            </h2>
-            <p className="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
-              Subscribe to our newsletter and get weekly home maintenance tips,
-              seasonal guides, and exclusive offers delivered to your inbox.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 rounded-xl text-gray-900 focus:ring-2 focus:ring-white focus:outline-none"
-              />
-              <button className="px-6 py-3 bg-white text-green-600 font-semibold rounded-xl hover:bg-gray-50 transition-colors duration-200">
-                Subscribe
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+export default function Blog() {
+  const { slug } = useParams();
+  const [topic, setTopic] = useState("All");
+  if (slug) {
+    const guide = guides.find(item => item.slug === slug);
+    if (!guide) return <ErrorPage />;
+    return <div className="market public-page">
+      <article className="hh-wrap public-article">
+        <Link className="db-link mb-8" to="/blog"><FiArrowLeft />All guides</Link>
+        <h1>{guide.title}</h1><p className="mt-6 text-lg">{guide.intro}</p>
+        {guide.sections.map(([heading, text]) => <section className="my-9" key={heading}>
+          <h2>{heading}</h2><p className="mt-3">{text}</p>
+        </section>)}
+        <Link to={guide.link} className="hh-primary">{guide.action}<FiArrowRight /></Link>
+      </article>
+    </div>;
+  }
+  return <div className="market public-page">
+    <div className="hh-wrap">
+      <div className="public-intro">
+        <span className="public-label">HomeHero journal</span>
+        <h1>Home care guides</h1>
+        <p>Practical checklists for planning a visit, comparing quotes and keeping up with recurring jobs.</p>
+      </div>
+      <div className="flex flex-wrap gap-2 my-7">
+        {["All", ...new Set(guides.map(item => item.topic))].map(item =>
+          <button key={item} className="visit-button" aria-pressed={topic === item} onClick={() => setTopic(item)}>{item}</button>)}
+      </div>
+      <div className="grid md:grid-cols-2 gap-6">
+        {guides.filter(item => topic === "All" || item.topic === topic).map(({ slug, icon: Icon, title, intro, topic }) =>
+          <Link key={slug} to={"/blog/" + slug} className="db-panel public-guide">
+            <span className="public-label"><Icon />{topic}</span><h2>{title}</h2><p>{intro}</p>
+            <span className="db-link mt-auto">Read guide <FiArrowRight /></span>
+          </Link>)}
+      </div>
     </div>
-  );
-};
-
-export default Blog;
+  </div>;
+}

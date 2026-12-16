@@ -10,6 +10,39 @@ import {
   FiClock,
 } from "react-icons/fi";
 
+const CountUpAnimation = ({ isInView, number, suffix, duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    let startTime, frame;
+    const animate = (currentTime) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.floor(number * easeOutQuart));
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        setCount(number);
+      }
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [isInView, number, duration]);
+
+  return (
+    <span className="text-4xl md:text-5xl font-bold">
+      {count.toLocaleString()}
+      {suffix}
+    </span>
+  );
+};
+
 const Statistics = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -76,38 +109,6 @@ const Statistics = () => {
       bgColor: "bg-red-50 dark:bg-red-900/20",
     },
   ];
-
-  const CountUpAnimation = ({ number, suffix, duration = 2000 }) => {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-      if (!isInView) return;
-
-      let startTime;
-      const animate = (currentTime) => {
-        if (!startTime) startTime = currentTime;
-        const progress = Math.min((currentTime - startTime) / duration, 1);
-
-        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-        setCount(Math.floor(number * easeOutQuart));
-
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          setCount(number);
-        }
-      };
-
-      requestAnimationFrame(animate);
-    }, [isInView, number, duration]);
-
-    return (
-      <span className="text-4xl md:text-5xl font-bold">
-        {count.toLocaleString()}
-        {suffix}
-      </span>
-    );
-  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -181,7 +182,7 @@ const Statistics = () => {
                 <div
                   className={`bg-gradient-to-br ${stat.color} bg-clip-text text-transparent mb-2`}
                 >
-                  <CountUpAnimation
+                  <CountUpAnimation isInView={isInView}
                     number={stat.number}
                     suffix={stat.suffix}
                     duration={2000 + stat.id * 200}

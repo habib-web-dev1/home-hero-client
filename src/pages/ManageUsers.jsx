@@ -1,119 +1,82 @@
-import React, { useEffect, useState } from "react"; // Added React here
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
-import { FaUserShield, FaTools } from "react-icons/fa";
+import { toast } from "react-toastify";
+import { privateApi } from "../config/privateApi";
 import { API_ENDPOINTS } from "../config/api";
+import { useAuth } from "../context/useAuth";
 
-const ManageUsers = () => {
-  // Using direct state (removed the React. prefix for cleaner code)
-  const [users, setUsers] = useState([]);
+const roles = { user: "Customer", provider: "Provider", admin: "Administrator" };
+function options() {
+  return Object.entries(roles).map(([role, label]) => <option key={role} value={role}>{label}</option>);
+}
 
-  const fetchUsers = () => {
-    fetch(API_ENDPOINTS.allUsers)
-      .then((res) => res.json())
-      .then((data) => {
-        // Safety check: ensure data is an array before setting state
-        if (Array.isArray(data)) {
-          setUsers(data);
-        } else {
-          setUsers([]);
-        }
-      })
-      .catch((err) => console.error("Error fetching users:", err));
-  };
+export default function ManageUsers() {
+  const { user } = useAuth();
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(1);
+  const users = useQuery({
+    queryKey: ["accounts", user.uid],
+    queryFn: async ({ signal }) => (await privateApi.get(API_ENDPOINTS.allUsers, { signal })).data,
+    staleTime: 0, gcTime: 0, retry: 1,
+  });
+  const rows = (users.data || []).filter(row => (!filter || filter === (row.role || "user")) &&
+    [row.name, row.email].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
+  const pages = Math.max(1, Math.ceil(rows.length / 10));
+  const current = Math.min(page, pages);
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
-
-  const handleRoleUpdate = (user, newRole) => {
-    fetch(`${API_ENDPOINTS.users}/admin/${user._id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ role: newRole }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.modifiedCount > 0) {
-          fetchUsers(); // Refresh the list from the database
-          Swal.fire({
-            title: "Updated!",
-            text: `${user.name} is now a ${newRole}.`,
-            icon: "success",
-            timer: 1500,
-            showConfirmButton: false,
-          });
-        }
-      });
-  };
-
+  async function change(row, role) {
+    const answer = await Swal.fire({
+      titleText: "Change account role?",
+      text: row.email + " will change from " + roles[row.role || "user"] + " to " + roles[role] + ".",
+      showCancelButton: true, confirmButtonText: "Change role", confirmButtonColor: "#047857",
+    });
+    if (!answer.isConfirmed) return;
+    setBusy(true);
+    try {
+      await privateApi.patch(API_ENDPOINTS.users + "/admin/" + row._id, { role, previousRole: row.role });
+      toast.success("Role updated");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Unable to change this role.");
+    } finally {
+      await users.refetch();
+      setBusy(false);
+    }
+  }
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6 text-slate-800">
-        Manage All Users
-      </h2>
-      <div className="overflow-x-auto">
-        <table className="table w-full">
-          <thead>
-            <tr className="bg-slate-100">
-              <th>#</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Current Role</th>
-              <th className="text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {users.map((user, index) => (
-              <tr
-                key={user._id}
-                className="hover:bg-slate-50 transition-colors"
-              >
-                <th>{index + 1}</th>
-                <td>{user.name || "N/A"}</td>
-                <td>{user.email}</td>
-                <td>
-                  <span
-                    className={`badge badge-md capitalize ${
-                      user.role === "admin"
-                        ? "badge-error text-white"
-                        : user.role === "provider"
-                        ? "badge-primary text-white"
-                        : "badge-ghost"
-                    }`}
-                  >
-                    {user.role || "user"}
-                  </span>
-                </td>
-                <td className="flex justify-center gap-2">
-                  {/* Action: Promote to Admin */}
-                  {user.role !== "admin" && (
-                    <button
-                      onClick={() => handleRoleUpdate(user, "admin")}
-                      className="btn btn-sm btn-outline btn-error"
-                      title="Make Admin"
-                    >
-                      <FaUserShield /> Admin
-                    </button>
-                  )}
-
-                  {/* Action: Promote to Provider */}
-                  {user.role !== "provider" && (
-                    <button
-                      onClick={() => handleRoleUpdate(user, "provider")}
-                      className="btn btn-sm btn-outline btn-primary"
-                      title="Make Provider"
-                    >
-                      <FaTools /> Provider
-                    </button>
-                  )}
-                </td>
-              </tr>
+    <div className="db-stack">
+      <div className="db-row"><h1>Manage users</h1>
+        <button className="db-control" onClick={() => users.refetch()}>Refresh</button></div>
+      <section className="db-panel">
+        <div className="db-row mb-5">
+          <input className="db-control flex-1 min-w-0" type="search" placeholder="Name or email" aria-label="Search users"
+            value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} />
+          <select aria-label="Filter roles" className="db-control" value={filter}
+            onChange={e => { setFilter(e.target.value); setPage(1); }}>
+            <option value="">All roles</option>{options()}
+          </select>
+        </div>
+        {users.isError ? <p role="alert">Unable to load accounts. Refresh to try again.</p> :
+          users.isPending ? <p>Loading accounts…</p> : <>
+            <p className="db-muted" role="status">{rows.length} matching accounts</p>
+            {rows.slice((current - 1) * 10, current * 10).map(row => (
+              <div key={row._id} className="db-row db-item">
+                <div className="min-w-0"><strong>{row.name || "Member"}</strong>
+                  <p className="db-muted mt-1">{row.email}</p></div>
+                {user.email === row.email ? <span className="visit-badge">You · Admin</span> :
+                  <select aria-label={"Role for " + row.email} className="db-control" value={row.role || "user"}
+                    disabled={busy || user.readOnly} onChange={e => change(row, e.target.value)}>{options()}</select>}
+              </div>
             ))}
-          </tbody>
-        </table>
-      </div>
+            {pages > 1 && <div className="db-row mt-5">
+              <button className="db-control" disabled={current <= 1} onClick={() => setPage(current - 1)}>Previous</button>
+              <span>{current} / {pages}</span>
+              <button className="db-control" disabled={current >= pages} onClick={() => setPage(current + 1)}>Next</button>
+            </div>}
+          </>}
+      </section>
     </div>
   );
-};
-
-export default ManageUsers;
+}

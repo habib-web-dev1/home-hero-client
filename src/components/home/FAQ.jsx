@@ -46,7 +46,7 @@ const FAQ = () => {
       id: 7,
       question: "What areas do you serve?",
       answer:
-        "HomeHero operates in over 500 cities across the United States. We're constantly expanding to new areas. Enter your zip code on our platform to see available services in your location.",
+        "Select your division, district and area to find local providers in Bangladesh. Availability varies by service and location.",
     },
     {
       id: 8,

@@ -1,30 +1,37 @@
 import { createBrowserRouter } from "react-router";
-import { API_ENDPOINTS } from "../config/api";
+import { readListing } from "../planner";
+import { lazy } from "react";
 import Layout from "../components/Layout";
 import Home from "../pages/Home";
-import AllServices from "../pages/AllServices";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
-import ServiceDetails from "../pages/ServiceDetails";
-import About from "../pages/About";
-import Contact from "../pages/Contact";
-import Blog from "../pages/Blog";
 import PrivateRoute from "../routes/PrivateRoute";
 import AdminRoute from "../routes/AdminRoute"; // Import AdminRoute
 import ProviderRoute from "../routes/ProviderRoute"; // Import ProviderRoute
-import MyBookings from "../pages/MyBookings";
-import AddService from "../pages/AddService";
-import MyServices from "../pages/MyServices";
 import ErrorPage from "../pages/ErrorPage";
-import Profile from "../pages/Profile";
 import DashboardLayout from "../components/DashboardLayout";
-import DashboardHome from "../pages/DashboardHome";
-import ManageUsers from "../pages/ManageUsers";
+
+const Planner = lazy(() => import("../pages/Planner"));
+const AllServices = lazy(() => import("../pages/AllServices"));
+const Login = lazy(() => import("../pages/Login"));
+const Register = lazy(() => import("../pages/Register"));
+const ServiceDetails = lazy(() => import("../pages/ServiceDetails"));
+const About = lazy(() => import("../pages/About"));
+const Contact = lazy(() => import("../pages/Contact"));
+const Blog = lazy(() => import("../pages/Blog"));
+const MyBookings = lazy(() => import("../pages/MyBookings"));
+const AddService = lazy(() => import("../pages/AddService"));
+const MyServices = lazy(() => import("../pages/MyServices"));
+const Profile = lazy(() => import("../pages/Profile"));
+const DashboardHome = lazy(() => import("../pages/DashboardHome"));
+const ManageUsers = lazy(() => import("../pages/ManageUsers"));
+
+const Inbox = lazy(() => import("../pages/Inbox"));
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: <p role="status">Loading HomeHero…</p>,
     children: [
       {
         index: true,
@@ -38,6 +45,7 @@ const router = createBrowserRouter([
         path: "services",
         element: <AllServices />,
       },
+      { path: "planner/:tool?", element: <Planner /> },
       {
         path: "about",
         element: <About />,
@@ -47,7 +55,7 @@ const router = createBrowserRouter([
         element: <Contact />,
       },
       {
-        path: "blog",
+        path: "blog/:slug?",
         element: <Blog />,
       },
       {
@@ -60,13 +68,11 @@ const router = createBrowserRouter([
       },
       {
         path: "services/:id",
-        loader: async ({ params }) => {
-          const response = await fetch(API_ENDPOINTS.serviceById(params.id));
-          if (!response.ok) {
-            throw new Error("Service not found");
-          }
-          const data = await response.json();
-          return data.success ? data.data : null;
+        errorElement: <ErrorPage />,
+        loader: async ({ params, request }) => {
+          const listing = await readListing(params.id, request.signal);
+          if (!listing) throw new Response("Not found", { status: 404 });
+          return listing;
         },
         element: <ServiceDetails />,
       },
@@ -75,6 +81,7 @@ const router = createBrowserRouter([
   {
     // ROLE-BASED DASHBOARD PARENT ROUTE
     path: "/dashboard",
+    errorElement: <ErrorPage />,
     element: (
       <PrivateRoute>
         <DashboardLayout />
@@ -96,6 +103,10 @@ const router = createBrowserRouter([
       },
       // Provider Routes (Guarded)
       {
+        path: "requests",
+        element: <ProviderRoute><MyBookings key="provider" provider /></ProviderRoute>,
+      },
+      {
         path: "add-service",
         element: (
           <ProviderRoute>
@@ -111,7 +122,7 @@ const router = createBrowserRouter([
           </ProviderRoute>
         ),
       },
-      // Admin Routes (Guarded)
+      { path: "inbox", element: <AdminRoute><Inbox /></AdminRoute> },
       {
         path: "manage-users",
         element: (
@@ -127,5 +138,4 @@ const router = createBrowserRouter([
     element: <ErrorPage />,
   },
 ]);
-
 export default router;

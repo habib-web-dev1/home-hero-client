@@ -1,0 +1,20 @@
+.public-page { padding-block:clamp(36px,6vw,86px); min-height:60vh; }
+.public-intro { max-width:580px; }
+.public-intro h1,.public-intro h2 { margin:18px 0; font-size:clamp(2rem,3.8vw,3.4rem); line-height:1.13; letter-spacing:-.045em; }
+.public-intro p { font-size:1.08rem; }
+.public-label { display:inline-flex; gap:8px; align-items:center; font-size:.85rem; color:var(--hh-accent); font-weight:800; }
+.public-page form.db-panel { padding:clamp(20px,3.2vw,42px); }
+.public-page form h1 { font-size:clamp(1.6rem,2.6vw,2.1rem); }
+.public-page form label { font-weight:650; font-size:.93rem; }
+.public-page form .db-control { display:block; min-height:46px; font-weight:450; font-size:1rem; }
+.public-page [role=alert] { color:#be123c; font-weight:650; }
+[data-theme=dark] .public-page [role=alert] { color:#fda4af; }
+.public-guide { display:flex; flex-direction:column; gap:16px; }
+.public-guide h2,.public-article h2 { font-size:clamp(1.3rem,2vw,1.7rem); }
+.public-guide:hover { border-color:var(--hh-accent); }
+.public-article { max-width:720px; }
+.public-article p { line-height:1.85; }
+@media (max-width:380px) {
+  .hh-header .hh-wrap { gap:0; }
+  .hh-header .hh-icon { width:40px; }
+}
