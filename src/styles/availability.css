@@ -1,0 +1,16 @@
+.market-book:has(.availability) { position:static; min-width:0; padding:clamp(14px,1.6vw,24px); }
+.availability { display:grid; gap:14px; margin-top:12px; grid-template-columns:minmax(0,1fr); }
+.availability > div:first-child button { padding:10px; background:var(--hh-soft); border-radius:50%; }
+.availability button:disabled { opacity:.4; cursor:default; }
+.availability .hh-primary { margin-top:0; }
+.av-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; text-align:center; }
+.av-grid strong,.av-key { font-size:.75rem; }
+.av-grid button { display:grid; justify-items:center; align-content:center; gap:4px; height:42px; font-size:.875rem; font-weight:600; border-radius:10px; }
+.av-grid button[aria-current] { text-decoration:underline; }
+.av-grid button:hover:enabled,.av-grid [aria-pressed=true] { background:var(--hh-soft); box-shadow:inset 0 0 0 1.5px var(--hh-accent); }
+.av-key,.av-key span { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.av-key { justify-content:space-between; }
+.availability [data-state] i { width:7px; height:7px; background:#94a3b8; border-radius:50%; }
+.availability [data-state="Available"] i { background:#0d9488; }
+.availability [data-state="Holiday"] i { background:#e89920; border-radius:1px; transform:rotate(45deg); }
+.availability [data-state=""] i { visibility:hidden; }

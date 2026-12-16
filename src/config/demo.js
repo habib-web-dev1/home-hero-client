@@ -94,6 +94,10 @@ function overview() {
   };
 }
 
+export function demoOccupied(day, time) {
+  return session?.visits?.some(v => v.bookingDate === day && v.timeSlot === time && v.status !== "cancelled");
+}
+
 function read(path, params) {
   if (session.role === "provider") {
     if (path === "/provider-calendar") return session.blocks || [];
@@ -111,7 +115,7 @@ function read(path, params) {
     const day = params.day;
     return ["09:00", "11:00", "13:00", "15:00", "17:00"].filter(time =>
       Date.parse(day + "T" + time + ":00+06:00") > Date.now() &&
-      !session.visits.some(v => v.bookingDate === day && v.timeSlot === time && v.status !== "cancelled"));
+      !demoOccupied(day, time));
   }
   if (path.startsWith("/user-stats/")) return overview();
   if (session.role === "admin") {

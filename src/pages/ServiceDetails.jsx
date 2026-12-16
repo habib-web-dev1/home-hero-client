@@ -1,3 +1,4 @@
+import AvailabilityCalendar from "../components/AvailabilityCalendar";
 import TeamPortrait from "../components/TeamPortrait";
 import ReviewMode from "../components/ReviewMode";
 import { serviceFeedback } from "../demoReviews";
@@ -14,7 +15,7 @@ import ServiceImage from "../components/ServiceImage";
 export default function ServiceDetails() {
   const service = useLoaderData();
   const [open, setOpen] = useState(false);
-  const { user, loading } = useContext(AuthContext);
+  const { user } = useContext(AuthContext);
   const location = useLocation();
   const { name, category, description, provider, example } = service;
   const team = service.teamId || (example && provider?.id);
@@ -61,12 +62,7 @@ export default function ServiceDetails() {
             ) : (
               <>
                 {!team && <strong>{provider?.name}</strong>}
-                <p className="mt-2">{selectedDay && selectedTime ? "Selected " + selectedDay + " at " + selectedTime + " (Dhaka). Check availability when requesting." : "Choose a date and share instructions. Your request will start as pending."}</p>
-                {loading ? <p>Checking your account…</p> : !user ? (
-                  <Link to="/login" className="hh-primary" state={{ from: location.pathname + location.search }}>Sign in to book</Link>
-                ) : user.readOnly ? <p>Booking disabled in the admin demo.</p> : provider?.email === user.email ? (
-                  <Link to="/dashboard/my-services" className="hh-primary">Manage your services</Link>
-                ) : <button className="hh-primary" onClick={() => setOpen(true)}><FiCalendar /> Request a visit</button>}
+                <AvailabilityCalendar key={service._id + location.search} service={service} initialDay={selectedDay} initialTime={selectedTime} />
               </>
             )}
             <Estimate service={service} />
