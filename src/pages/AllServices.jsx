@@ -1,3 +1,5 @@
+import ReviewMode from "../components/ReviewMode";
+import { serviceFeedback } from "../demoReviews";
 import LocationPicker from "../components/LocationPicker";
 import { demoUser } from "../config/demo";
 import { useState } from "react";
@@ -62,6 +64,7 @@ export default function AllServices() {
           <h1>{example ? "Bangladesh services" : "Find a service"}</h1>
           <Link to={switchSource()}>{example ? "Back to live services" : "Explore Bangladesh"}</Link>
         </div>
+        {!example && data?.data?.some(item => serviceFeedback(item).demo) && <ReviewMode />}
         {example && <p className="mb-6">Sample catalog · Fictional reviews and estimated BDT prices. {demoUser?.role === "user" ? "Practice bookings stay in this tab." : "Booking is disabled."}</p>}
         <div className="plan-links mb-5">
           <Link to="/planner/finder">Service finder</Link>

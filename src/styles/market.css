@@ -135,3 +135,8 @@
   .directory-days { grid-column:auto; }
   .directory-filters { gap:12px; }
 }
+
+.demo-badge { display:inline-block; background:#fef3c7; color:#854d0e; font-size:.73rem; font-weight:800; line-height:1.4; padding:3px 8px; border-radius:8px; }
+.review-notice { display:flex; align-items:baseline; gap:10px; margin:16px 0; font-size:.9rem; }
+.demo-excerpt { padding:12px 14px; margin-top:14px; background:var(--hh-soft); border-radius:12px; font-size:.86rem; line-height:1.55; }
+.demo-excerpt strong { display:block; margin-bottom:4px; color:var(--hh-accent); font-size:.78rem; }

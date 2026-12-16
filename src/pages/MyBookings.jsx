@@ -93,7 +93,7 @@ export default function MyBookings({ provider = false }) {
     setBusy(true);
     try {
       await privateApi.post(API_ENDPOINTS.addReview(item.serviceId), { rating: Number(stars.value), comment: comment.value });
-      client.invalidateQueries({ queryKey: ["services"] });
+      for (const key of ["services", "provider", "providers"]) client.invalidateQueries({ queryKey: [key] });
       toast.success("Review published");
     } catch {
       toast.error("Unable to publish this review.");

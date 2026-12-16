@@ -1,4 +1,4 @@
-import { sampleFeedback } from "./demoReviews";
+import { sampleFeedback, serviceFeedback } from "./demoReviews";
 import { locationText, taka } from "./locations";
 import bangladesh from "./data/bangladesh.json";
 import { FiDroplet, FiZap, FiTool, FiWind, FiTruck, FiSun, FiShield, FiHome, FiCamera, FiHeart, FiGrid, FiMonitor, FiShoppingBag } from "react-icons/fi";
@@ -38,9 +38,28 @@ export const priceOf = item => {
 export async function getCatalog(params, signal) {
   const { example, ...query } = params;
   if (!example) {
-    const response = await fetch(API_ENDPOINTS.services + "?" + new URLSearchParams(query), { signal });
-    if (!response.ok) throw new Error("Catalog unavailable");
-    return response.json();
+    async function loadPage(options) {
+      const response = await fetch(API_ENDPOINTS.services + "?" + new URLSearchParams(options), { signal });
+      if (!response.ok) throw new Error("Catalog unavailable");
+      return response.json();
+    }
+    // The API only ranks real reviews. Rank the displayed scores before slicing pages.
+    const key = query.sortBy;
+    if (!["averageRating", "reviewCount"].includes(key)) return loadPage(query);
+    const options = { ...query, page: 1, limit: 100 };
+    const first = await loadPage(options);
+    const rows = [...first.data];
+    for (let page = 2; page <= first.pagination.pages; page++) {
+      rows.push(...(await loadPage({ ...options, page })).data);
+    }
+    const ranked = rows.map(item => ({ item, feedback: serviceFeedback(item) }));
+    ranked.sort((a, b) => (b.feedback[key] - a.feedback[key]) * (query.sortOrder === "asc" ? -1 : 1)
+      || Number(a.feedback.demo) - Number(b.feedback.demo));
+    const start = (query.page - 1) * query.limit;
+    return {
+      data: ranked.slice(start, start + query.limit).map(row => row.item),
+      pagination: { total: rows.length, pages: Math.ceil(rows.length / query.limit) },
+    };
   }
 
   const { search, category, location, minPrice, maxPrice, sortBy, sortOrder, page, limit } = query;

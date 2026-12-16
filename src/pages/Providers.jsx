@@ -1,5 +1,5 @@
 import ReviewMode from "../components/ReviewMode";
-import { previewTeam } from "../demoReviews";
+import { teamFeedback } from "../demoReviews";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { FiArrowUpRight, FiClock, FiMapPin, FiSearch, FiStar } from "react-icons/fi";
@@ -35,8 +35,7 @@ export default function Providers() {
     else next.delete(key);
     setParams(next, { replace: true });
   }
-  const demo = get("demoReviews") === "1";
-  const teams = demo && data ? data.map(previewTeam) : data || [];
+  const teams = (data || []).map(teamFeedback);
   const categories = [...new Set(teams.flatMap(team => team.listings.map(item => item.category)))].sort();
   const results = [];
   for (const team of teams) {
@@ -51,12 +50,12 @@ export default function Providers() {
     if (!matches.length && (category || location || !teamMatch)) continue;
     results.push({ team, matches });
   }
-  const reset = () => setParams(demo ? { demoReviews: "1" } : {}, { replace: true });
+  const reset = () => setParams({}, { replace: true });
   return <div className="market">
     <div className="hh-wrap py-10">
       <h1>Find a provider</h1>
       <p className="mt-3">Explore local teams and check their open times before booking.</p>
-      <ReviewMode />
+      {teams.some(team => team.demo) && <ReviewMode />}
       <section className="directory-filters db-panel mt-7" aria-label="Provider filters">
         <label className="directory-search">Search
           <span className="db-control flex items-center gap-2"><FiSearch />
@@ -73,7 +72,7 @@ export default function Providers() {
         <div>Division, district &amp; area
           <LocationPicker initial={location} onChange={value => update("location", value)} />
         </div>
-        <label>{demo ? "Demo rating" : "Customer rating"}
+        <label>Rating
           <select className="db-control" value={rating} onChange={e => update("rating", e.target.value)}>
             <option value="">All ratings</option>
             <option value="4.5">4.5 stars &amp; up</option>
@@ -112,7 +111,7 @@ export default function Providers() {
             const time = times.includes(availability) ? availability : "";
             const first = matches[0];
             const place = first?.serviceArea?.split(", ").slice(0, 2).join(", ") || [team.area, team.city].filter(Boolean).join(", ");
-            return <Link key={team.teamId} className="directory-card db-panel" to={"/providers/" + team.teamId + (demo ? "?demoReviews=1" : "")}
+            return <Link key={team.teamId} className="directory-card db-panel" to={"/providers/" + team.teamId}
               state={{ day, time, serviceId: first?._id, filters: "?" + params }}>
               <div className="flex items-center gap-3">
                 <div className="team-initials" aria-hidden="true">{team.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("")}</div>
@@ -120,7 +119,7 @@ export default function Providers() {
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <FiStar fill={team.reviewCount ? "#fbbf24" : "none"} />
-                {demo && "Demo "}{team.reviewCount ? team.rating.toFixed(1) + " (" + team.reviewCount + ")" : "No reviews yet"}
+                {team.demo && <span className="demo-badge">Demo</span>}{team.reviewCount ? team.rating.toFixed(1) + " (" + team.reviewCount + ")" : "No reviews yet"}
                 <span>·</span>{team.listings.length} {team.listings.length === 1 ? "service" : "services"}
               </div>
               <div className="flex flex-wrap gap-2">

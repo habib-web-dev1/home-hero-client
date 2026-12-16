@@ -1,3 +1,5 @@
+import ReviewMode from "../components/ReviewMode";
+import { serviceFeedback } from "../demoReviews";
 import LocationPicker from "../components/LocationPicker";
 import { Link, Form } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -67,6 +69,7 @@ export default function Home() {
           <h2>{preview ? "Sample services" : "New on HomeHero"}</h2>
           <Link to={preview ? "/services?example=1" : "/services"}>View all <FiArrowRight /></Link>
         </div>
+        {services?.some(item => serviceFeedback(item).demo) && <ReviewMode />}
         {preview && <p className="mb-5">{listings.isError ? "Live listings couldn't load." : "No bookable listings yet."} These examples show estimated prices in Bangladesh and cannot be booked.{" "}
           <button className="underline" onClick={() => listings.refetch()}>Check again</button></p>}
         {listings.isPending && <p role="status">Loading services…</p>}
