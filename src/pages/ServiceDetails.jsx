@@ -14,13 +14,17 @@ export default function ServiceDetails() {
   const { user, loading } = useContext(AuthContext);
   const location = useLocation();
   const { name, category, description, provider, example, reviews = [] } = service;
+  const team = service.teamId || (example && provider?.id);
+  const params = new URLSearchParams(location.search);
+  const selectedDay = params.get("day");
+  const selectedTime = params.get("time");
   const average = reviews.length ? reviews.reduce((sum, r) => sum + Number(r.rating), 0) / reviews.length : Number(service.averageRating || 0);
 
   return (
     <div className="market">
       <div className="hh-wrap py-10">
         <Link className="hh-accent inline-flex items-center gap-2 font-bold mb-7" to={location.state?.catalog || (example ? "/services?example=1" : "/services")}>
-          <FiArrowLeft /> All services
+          <FiArrowLeft /> {location.state?.catalog?.startsWith("/providers/") ? "Back to provider" : "All services"}
         </Link>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)]">
           <article>
@@ -34,14 +38,16 @@ export default function ServiceDetails() {
             <p className="whitespace-pre-line">{description}</p>
           </article>
           <aside className="market-book">
+            {team && <Link className="team-link mb-4" to={"/providers/" + team} state={{ catalog: location.state?.catalog }}>
+              {provider.name} &middot; View profile &rarr;</Link>}
             <p>{example ? "Example price" : "Service price"}</p>
             <h2 className="mt-1 mb-5">{priceOf(service)}</h2>
             {service.unit && <p className="mb-4">{service.unit}</p>}
             {example && user?.demo && !user.readOnly ? <>
-              <strong>{provider.name}</strong>
+
               <p>Practice a booking with a sample address. No provider will be contacted.</p>
               <button className="hh-primary" onClick={() => setOpen(true)}><FiCalendar /> Try a booking</button>
-            </> : example ? <><strong>{provider.name}</strong><p className="mt-2">Sample provider. This Bangladesh price is an estimate. Booking is disabled.</p>
+            </> : example ? <><p className="mt-2">Sample provider. This Bangladesh price is an estimate. Booking is disabled.</p>
               <Link className="hh-primary" to="/services">Browse live services</Link></> : service.bookable === false ? (
               <>
                 <strong>Booking unavailable</strong>
@@ -50,10 +56,10 @@ export default function ServiceDetails() {
               </>
             ) : (
               <>
-                <strong>{provider?.name}</strong>
-                <p className="mt-2">Choose a date and share instructions. Your request will start as pending.</p>
+                {!team && <strong>{provider?.name}</strong>}
+                <p className="mt-2">{selectedDay && selectedTime ? "Selected " + selectedDay + " at " + selectedTime + " (Dhaka). Check availability when requesting." : "Choose a date and share instructions. Your request will start as pending."}</p>
                 {loading ? <p>Checking your account…</p> : !user ? (
-                  <Link to="/login" className="hh-primary" state={{ from: location.pathname }}>Sign in to book</Link>
+                  <Link to="/login" className="hh-primary" state={{ from: location.pathname + location.search }}>Sign in to book</Link>
                 ) : user.readOnly ? <p>Booking disabled in the admin demo.</p> : provider?.email === user.email ? (
                   <Link to="/dashboard/my-services" className="hh-primary">Manage your services</Link>
                 ) : <button className="hh-primary" onClick={() => setOpen(true)}><FiCalendar /> Request a visit</button>}
@@ -74,7 +80,7 @@ export default function ServiceDetails() {
             ))}
           </section>}
         </div>
-        {open && <BookingModal service={service} onClose={() => setOpen(false)} />}
+        {open && <BookingModal service={service} selectedDay={selectedDay} selectedTime={selectedTime} onClose={() => setOpen(false)} />}
       </div>
     </div>
   );

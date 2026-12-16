@@ -12,7 +12,7 @@ import { priceOf } from "../catalog";
 const endpoint = API_ENDPOINTS.bookings;
 const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Dhaka" }).format(new Date());
 
-export default function BookingModal({ service, booking, previous, onClose }) {
+export default function BookingModal({ service, booking, previous, onClose, selectedDay, selectedTime }) {
   const dialog = useRef(null);
   const client = useQueryClient();
   const navigate = useNavigate();
@@ -20,9 +20,10 @@ export default function BookingModal({ service, booking, previous, onClose }) {
   const [street, region] = (booking?.address || previous?.address || "").split(" | ");
   const [day, setDay] = useState(() => {
     const previous = booking?.bookingDate?.slice(0, 10);
+    if (selectedDay && selectedDay >= today() && /^\d{4}-\d{2}-\d{2}$/.test(selectedDay)) return selectedDay;
     return previous > today() ? previous : today();
   });
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState(day === selectedDay ? selectedTime || "" : "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const slots = useQuery({

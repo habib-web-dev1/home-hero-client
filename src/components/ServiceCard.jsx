@@ -7,9 +7,10 @@ import ServiceImage from "./ServiceImage";
 export default function ServiceCard({ service, viewMode }) {
   const location = useLocation();
   const { _id, name, category, provider, averageRating, reviewCount, example } = service;
+  const team = service.teamId || (example && provider?.id);
   return (
     <div className="plan-card">
-    <Link state={{ catalog: location.pathname === "/services" ? location.pathname + location.search : null }} to={"/services/" + _id} className={"market-card " + (viewMode === "list" ? "horizontal" : "")}>
+    <article className={"market-card " + (viewMode === "list" ? "horizontal" : "")}>
       <ServiceImage service={service} />
       <div className="market-copy">
         <div className="flex items-center justify-between gap-2 text-sm font-semibold">
@@ -19,16 +20,18 @@ export default function ServiceCard({ service, viewMode }) {
               {Number(averageRating).toFixed(1)} ({reviewCount})</span>
           )}
         </div>
-        <h3>{name}</h3>
+        <h3><Link className="listing-link" state={{ catalog: location.pathname === "/services" ? location.pathname + location.search : null }}
+          to={"/services/" + _id}>{name}</Link></h3>
         {!example && service.bookable === false && <p className="font-bold">Booking unavailable</p>}
         {service.unit && <p>{service.unit}</p>}
-        {provider?.name && <p>{provider.name}</p>}
+        {team ? <Link className="team-link" to={"/providers/" + team} state={{ catalog: location.pathname + location.search }}>
+          {provider.name} <FiArrowUpRight aria-hidden="true" /></Link> : provider?.name && <p>{provider.name}</p>}
         {areaOf(service) && <p className="inline-flex items-center gap-1"><FiMapPin /> {areaOf(service)}</p>}
         <div className="mt-auto flex items-center justify-between pt-5 text-lg font-extrabold">
           {priceOf(service)} <FiArrowUpRight className="hh-accent" />
         </div>
       </div>
-    </Link>
+    </article>
     <PlanActions service={service} />
     </div>
   );

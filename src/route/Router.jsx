@@ -9,6 +9,7 @@ import ProviderRoute from "../routes/ProviderRoute"; // Import ProviderRoute
 import ErrorPage from "../pages/ErrorPage";
 import DashboardLayout from "../components/DashboardLayout";
 
+const ProviderProfile = lazy(() => import("../pages/ProviderProfile"));
 const Planner = lazy(() => import("../pages/Planner"));
 const AllServices = lazy(() => import("../pages/AllServices"));
 const Login = lazy(() => import("../pages/Login"));
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
         path: "services",
         element: <AllServices />,
       },
+      { path: "providers/:teamId", element: <ProviderProfile /> },
       { path: "planner/:tool?", element: <Planner /> },
       {
         path: "about",

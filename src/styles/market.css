@@ -94,3 +94,19 @@
 .bd-dialog::backdrop { background:#071e2a85; backdrop-filter:blur(3px); }
 .bd-dialog button { padding:8px 14px; }
 .bd-location select:disabled { opacity:.58; }
+
+.market-card { position:relative; }
+.listing-link::after { content:""; position:absolute; inset:0; z-index:1; }
+.listing-link:focus-visible::after { outline:3px solid var(--hh-accent); outline-offset:-4px; }
+.team-link { display:inline-flex; align-items:center; gap:6px; font-size:.91rem; color:var(--hh-accent); font-weight:700; }
+.market-card .team-link { position:relative; z-index:2; align-self:flex-start; padding-block:6px; }
+.team-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.team-hero { display:flex; flex-wrap:wrap; align-items:center; gap:24px; padding:clamp(20px,4vw,44px); border:1px solid var(--hh-line); border-radius:24px; background:linear-gradient(115deg,var(--hh-soft),var(--hh-paper)); }
+.team-initials { display:grid; place-items:center; width:86px; aspect-ratio:1; border-radius:28px; color:white; background:#047857; font-size:2rem; font-weight:800; }
+.team-service { display:grid; grid-template-columns:clamp(78px,14vw,148px) 1fr auto; align-items:center; gap:clamp(10px,2vw,22px); padding:15px 0; border-bottom:1px solid var(--hh-line); }
+.team-service .market-picture { border-radius:14px; }
+.team-service:hover h3 { color:var(--hh-accent); }
+.team-service h3 { margin:4px 0; font-size:1.05rem; }
+#availability,#reviews { scroll-margin-top:calc(var(--hh-height) + 24px); }
+#availability .hh-primary { margin-top:0; }
+#availability select { max-width:100%; }
