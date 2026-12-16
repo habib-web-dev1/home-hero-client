@@ -1,3 +1,4 @@
+import { teamAreas, areaSummary } from "../providerSettings";
 import TeamPortrait from "./TeamPortrait";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -7,11 +8,10 @@ import { dhakaDay } from "../locations";
 import { useProviders } from "../useProviders";
 
 function ProviderCard({ team, day, checking }) {
-  const areas = [...new Set(team.listings.map(item => item.serviceArea?.split(", ").slice(0, 2).join(", ")).filter(Boolean))];
-  const location = areas.join(" · ") || [team.area, team.city].filter(Boolean).join(", ");
+  const location = areaSummary(teamAreas(team)) || [team.area, team.city].filter(Boolean).join(", ");
   const categories = [...new Set(team.listings.map(item => item.category))];
   return <Link className="top-team" to={"/providers/" + team.teamId} state={{ day, home: true }}>
-    <TeamPortrait teamId={team.teamId} name={team.name} />
+    <TeamPortrait teamId={team.teamId} photoVersion={team.photoVersion} name={team.name} />
     <h3>{team.name}</h3>
     <div className="flex flex-wrap justify-center items-center gap-2 text-sm">
       {team.demo && <span className="demo-badge">Demo</span>}
@@ -47,7 +47,7 @@ export default function TopProviders() {
       <Link to={"/providers?day=" + day}>All providers <FiArrowRight /></Link>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <p className="text-sm">AI-generated portraits. {teams.some(team => team.demo) && "Demo ratings are fictional examples."}</p>
+      <p className="text-sm">Portraits marked AI are generated. {teams.some(team => team.demo) && "Demo ratings are fictional examples."}</p>
       <div className="flex items-center gap-2 text-sm">
         <span>Dhaka time</span>
         {["Today", "Tomorrow"].map((label, i) =>

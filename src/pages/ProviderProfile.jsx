@@ -1,3 +1,4 @@
+import { days, areaSummary } from "../providerSettings";
 import TeamPortrait from "../components/TeamPortrait";
 import ReviewMode from "../components/ReviewMode";
 import { teamFeedback } from "../demoReviews";
@@ -47,9 +48,9 @@ function Team({ teamId }) {
         <p role="status">Loading provider…</p> : <>
         {demo && <ReviewMode />}
         <header className="team-hero">
-          <TeamPortrait teamId={data.teamId} name={data.name} eager />
+          <TeamPortrait teamId={data.teamId} photoVersion={data.photoVersion} name={data.name} eager />
           <div>
-            <p className="text-sm font-semibold inline-flex items-center gap-2"><FiMapPin />{[data.area, data.city].filter(Boolean).join(", ")}</p>
+            <p className="text-sm font-semibold inline-flex items-center gap-2"><FiMapPin />{areaSummary(data.areas) || [data.area, data.city].filter(Boolean).join(", ")}</p>
             <h1 className="my-2">{data.name}</h1>
             <div className="flex flex-wrap gap-4 text-sm font-bold">
               <a className="inline-flex items-center gap-1" href="#reviews"><FiStar fill={data.rating ? "#fbbf24" : "none"} />
@@ -61,6 +62,7 @@ function Team({ teamId }) {
         </header>
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_380px] mt-8">
           <section className="min-w-0">
+            {data.bio && <div className="mb-7"><h2>About the team</h2><p className="mt-3 whitespace-pre-wrap">{data.bio}</p></div>}
             <h2>Services</h2>
             {!selected && <p>No active listings.</p>}
             {data.listings.map(item => <Link key={item._id} to={"/services/" + item._id}
@@ -74,6 +76,13 @@ function Team({ teamId }) {
             <h2 className="mt-8">Service areas</h2>
             {data.areas.map(area => <p key={area} className="mt-3 flex items-center gap-2"><FiMapPin />{area}</p>)}
             {!data.areas.length && <p>No areas listed yet.</p>}
+            {data.hours && <div className="mt-8">
+              <h2>Working hours</h2>
+              <p className="mt-1">Dhaka time (UTC+6)</p>
+              <dl className="mt-3">{days.map((day, i) => <div className="db-row py-2 border-b border-current/10" key={day}>
+                <dt>{day}</dt><dd>{data.hours[i]?.join(" - ") || "Closed"}</dd>
+              </div>)}</dl>
+            </div>}
           </section>
           <aside className="market-book db-stack min-w-0" id="availability">
             <h2>Booking availability</h2>

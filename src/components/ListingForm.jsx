@@ -51,7 +51,7 @@ export default function ListingForm({ service, done, cancel }) {
           <option value="" disabled>Select a category</option>
           {[...choices].map(option => <option key={option}>{option}</option>)}
         </select></label>
-        <div className="col-span-full"><LocationPicker inline name="serviceArea" initial={service?.serviceArea || service?.provider?.location} /></div>
+        <div className="col-span-full"><p className="db-muted mb-2">Listing area applies when no team-wide areas are set under Profile.</p><LocationPicker inline name="serviceArea" initial={service?.serviceArea || service?.provider?.location} /></div>
         <label>Price ({service && service.currency !== "BDT" ? "USD" : "৳ BDT"})<input name="price" type="number" step="0.01" min="0.01" required className="db-control w-full mt-2"
           defaultValue={service?.price?.$numberInt ?? service?.price} /></label>
       </div>

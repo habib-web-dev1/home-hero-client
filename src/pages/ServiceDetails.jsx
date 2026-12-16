@@ -42,7 +42,7 @@ export default function ServiceDetails() {
           </article>
           <aside className="market-book">
             {team && <Link className="team-link mb-4" to={"/providers/" + team} state={{ catalog: location.state?.catalog }}>
-              <TeamPortrait teamId={team} name={provider.name} eager />
+              <TeamPortrait teamId={team} photoVersion={service.photoVersion} name={provider.name} eager />
               <span><strong className="block">{provider.name}</strong>View profile &rarr;</span></Link>}
             <p>{example ? "Example price" : "Service price"}</p>
             <h2 className="mt-1 mb-5">{priceOf(service)}</h2>

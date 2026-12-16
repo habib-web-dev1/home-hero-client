@@ -16,6 +16,7 @@ export const demoUser = session && {
   readOnly: session.role === "admin", email: session.role === "provider" ? team.email : session.role + "@example.test",
   displayName: { admin: "Demo Admin", user: "Demo User", provider: team.name }[session.role],
   ...session.profile,
+  demoPhoto: session.settings?.demoPhoto,
 };
 
 function persist(state) {
@@ -95,6 +96,10 @@ function overview() {
 
 function read(path, params) {
   if (session.role === "provider") {
+    if (path === "/provider-profile") return session.settings || {
+      teamId: team.id, bio: "", hours: Array(7).fill(["09:00", "18:00"]), version: 0,
+      serviceAreas: [], suggestedAreas: [locationText(team.city, team.city, team.area)],
+    };
     if (path.startsWith("/provider-stats/")) return overview();
     if (path === "/bookings/provider") return session.requests;
     if (path === "/services/user/" + encodeURIComponent(team.email)) return { data: session.listings };
@@ -159,6 +164,11 @@ function updateListing(path, body, method) {
 
 function write(path, body, method) {
   if (session.role === "provider") {
+    if (path === "/provider-profile") {
+      const { photo, ...settings } = body;
+      return session.settings = { ...settings, teamId: team.id, version: body.version + 1,
+        demoPhoto: photo === undefined ? session.settings?.demoPhoto : photo };
+    }
     if (path.startsWith("/bookings/provider/")) return updateRequest(path, body);
     if (path === "/services" || (path.startsWith("/services/") && !path.endsWith("/review"))) {
       return updateListing(path, body, method);

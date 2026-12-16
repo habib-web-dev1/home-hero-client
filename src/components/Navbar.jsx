@@ -1,3 +1,4 @@
+import { portraitUrl } from "../providerSettings";
 import LocationPicker from "../components/LocationPicker";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
@@ -51,6 +52,7 @@ function ServiceSearch() {
 export default function Navbar() {
   const { user, logOut, loading } = useContext(AuthContext);
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+  const avatar = user?.demoPhoto || portraitUrl(user?.teamId, user?.photoVersion) || user?.photoURL;
   const [open, setOpen] = useState(false);
   const menu = useRef(null);
   const toggle = useRef(null);
@@ -123,7 +125,7 @@ export default function Navbar() {
             <button ref={toggle} className="hh-icon" aria-label={user ? "Account menu" : "Navigation menu"}
               aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
               {open ? <FiX /> : user ? (
-                user.photoURL ? <img className="size-9 rounded-full object-cover" src={user.photoURL} alt="" /> : <FiUser />
+                avatar ? <img className="size-9 rounded-full object-cover" src={avatar} alt="" /> : <FiUser />
               ) : <FiMenu />}
             </button>
             {open && (

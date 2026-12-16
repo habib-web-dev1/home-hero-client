@@ -99,7 +99,7 @@ export default function BookingModal({ service, booking, previous, onClose, sele
                 onClick={() => { setTime(slot); setError(""); }}>{slot === time ? "Selected " : ""}{slot}</button>
             ))}</div>}
         </fieldset>
-        <LocationPicker inline name="region" initial={region || service?.serviceArea} />
+        <LocationPicker inline name="region" initial={region || service?.serviceAreas?.[0] || service?.serviceArea} />
         <label>House and street
           <input name="address" autoComplete="street-address" required maxLength={300} pattern=".*\S.*"
             defaultValue={street} placeholder="House, road and landmark" />

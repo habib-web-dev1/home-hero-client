@@ -69,7 +69,7 @@ const AuthProvider = ({ children }) => {
           if (auth.currentUser !== currentUser) return;
 
           // Combine Firebase user data with MongoDB role
-          const userWithRole = { ...currentUser, role: data.role || "user" };
+          const userWithRole = { ...currentUser, teamId: data.teamId, photoVersion: data.photoVersion, role: data.role || "user" };
           setUser(userWithRole);
         } catch (error) {
           console.error("Error fetching user role:", error);

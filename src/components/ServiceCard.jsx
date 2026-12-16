@@ -28,7 +28,7 @@ export default function ServiceCard({ service, viewMode }) {
         {!example && service.bookable === false && <p className="font-bold">Booking unavailable</p>}
         {service.unit && <p>{service.unit}</p>}
         {team ? <Link className="team-link" to={"/providers/" + team} state={{ catalog: location.pathname + location.search }}>
-          <TeamPortrait teamId={team} name={provider.name} />
+          <TeamPortrait teamId={team} photoVersion={service.photoVersion} name={provider.name} />
           <span>{provider.name}</span> <FiArrowUpRight aria-hidden="true" /></Link> : provider?.name && <p>{provider.name}</p>}
         {areaOf(service) && <p className="inline-flex items-center gap-1"><FiMapPin /> {areaOf(service)}</p>}
         {demo && <blockquote className="demo-excerpt">

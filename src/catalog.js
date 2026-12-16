@@ -25,7 +25,7 @@ const samples = bangladesh.services.map(service => {
 });
 
 export const exampleById = id => samples.find(item => item._id === id);
-export const areaOf = item => item.serviceArea || item.provider?.location;
+export const areaOf = item => item.serviceAreas?.join(" \u00b7 ") || item.serviceArea || item.provider?.location;
 export const priceOf = item => {
   const price = Number(item.price?.$numberInt ?? item.price);
   if (price > 0 && (item.currency === "BDT" || item.example)) return taka(price);

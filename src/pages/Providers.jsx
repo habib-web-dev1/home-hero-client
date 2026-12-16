@@ -1,3 +1,4 @@
+import { teamAreas, areaSummary, startTimes } from "../providerSettings";
 import TeamPortrait from "../components/TeamPortrait";
 import ReviewMode from "../components/ReviewMode";
 import { teamFeedback } from "../demoReviews";
@@ -7,7 +8,7 @@ import { FiArrowUpRight, FiClock, FiMapPin, FiSearch, FiStar } from "react-icons
 import LocationPicker from "../components/LocationPicker";
 import { dhakaDay } from "../locations";
 
-const times = ["09:00", "11:00", "13:00", "15:00", "17:00"];
+
 const includes = (value, text) => (value || "").toLowerCase().includes(text.toLowerCase());
 
 export default function Providers() {
@@ -33,11 +34,12 @@ export default function Providers() {
   for (const team of teams) {
     if (rating === "new" ? team.reviewCount : rating && !(team.rating >= Number(rating))) continue;
     if (availability === "open" ? !team.slots.length : availability && !team.slots.includes(availability)) continue;
-    const teamMatch = includes([team.name, team.city, team.area].join(" "), search);
+    const coverage = team.serviceAreas?.length ? team.serviceAreas : null;
+    const teamMatch = includes([team.name, team.bio, ...(coverage || [team.city, team.area])].join(" "), search);
     const matches = team.listings.filter(item =>
       (!category || item.category === category) &&
-      (!location || includes(item.serviceArea, location)) &&
-      (teamMatch || includes([item.name, item.category, item.serviceArea].join(" "), search))
+      (!location || (coverage || [item.serviceArea]).some(area => includes(area, location))) &&
+      (teamMatch || includes([item.name, item.category, coverage ? "" : item.serviceArea].join(" "), search))
     );
     if (!matches.length && (category || location || !teamMatch)) continue;
     results.push({ team, matches });
@@ -46,7 +48,7 @@ export default function Providers() {
   return <div className="market">
     <div className="hh-wrap py-10">
       <h1>Find a provider</h1>
-      <p className="mt-3">Explore local teams and check their open times before booking. Portraits are AI-generated.</p>
+      <p className="mt-3">Explore local teams and check their open times before booking. Portraits marked AI are generated.</p>
       {teams.some(team => team.demo) && <ReviewMode />}
       <section className="directory-filters db-panel mt-7" aria-label="Provider filters">
         <label className="directory-search">Search
@@ -80,7 +82,7 @@ export default function Providers() {
           <select className="db-control" value={availability} onChange={e => update("availability", e.target.value)}>
             <option value="">All teams</option>
             <option value="open">Any open time</option>
-            {times.map(slot => <option key={slot} value={slot}>Open at {slot}</option>)}
+            {startTimes.map(slot => <option key={slot} value={slot}>Open at {slot}</option>)}
           </select>
         </label>
         <div className="directory-days flex items-center flex-wrap gap-4">
@@ -100,13 +102,13 @@ export default function Providers() {
           <button className="hh-primary" onClick={reset}>Show all teams</button></div> :
         <div className="directory-grid">
           {results.map(({ team, matches }) => {
-            const time = times.includes(availability) ? availability : "";
+            const time = startTimes.includes(availability) ? availability : "";
             const first = matches[0];
-            const place = first?.serviceArea?.split(", ").slice(0, 2).join(", ") || [team.area, team.city].filter(Boolean).join(", ");
+            const place = areaSummary(teamAreas(team)) || [team.area, team.city].filter(Boolean).join(", ");
             return <Link key={team.teamId} className="directory-card db-panel" to={"/providers/" + team.teamId}
               state={{ day, time, serviceId: first?._id, filters: "?" + params }}>
               <div className="flex items-center gap-3">
-                <TeamPortrait teamId={team.teamId} name={team.name} />
+                <TeamPortrait teamId={team.teamId} photoVersion={team.photoVersion} name={team.name} />
                 <div><h3>{team.name}</h3><p className="flex items-center gap-1 text-sm"><FiMapPin />{place}</p></div>
               </div>
               <div className="flex items-center gap-2 text-sm">
